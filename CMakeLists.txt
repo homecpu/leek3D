@@ -9,11 +9,10 @@ find_package(glm REQUIRED)
 
 add_executable(leek3D)
 
-
-
 target_sources(leek3D 
   PRIVATE 
     src/main.cpp
+    src/window.cpp
 
     src/stb_image.cpp
     src/cgltf.cpp
