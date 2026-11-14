@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.23)
+project(leek3D)
+
+include_directories(${CMAKE_SOURCE_DIR}/include)
+
+find_package(glfw3 REQUIRED)
+find_package(OpenGL REQUIRED)
+find_package(glm REQUIRED)
+
+add_executable(leek3D)
+
+
+
+target_sources(leek3D 
+  PRIVATE 
+    src/main.cpp
+
+    src/stb_image.cpp
+    src/cgltf.cpp
+    src/glad.c
+)
+  
+target_link_libraries(leek3D glfw OpenGL::GL glm::glm)
