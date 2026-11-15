@@ -1,17 +1,19 @@
 #include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include "leekdefaults.h"
 #include "stb_image.h"
 #include "cgltf.h"
 
 #include "window.h"
+#include "material.h"
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
 void FramebufferResize(GLFWwindow* window, int width, int height);
 
 int main()
 {
-  std::cout << "Hello, computer!" << std::endl;
+  std::cout << "Hello, computer!" << '\n';
   
   Window window("leek3D", 1600, 900);
 
@@ -29,6 +31,22 @@ int main()
   int width, height;
   glfwGetFramebufferSize(window.WindowPtr(), &width, &height);
   glViewport(0, 0, width, height);
+
+  // Load, compile, and link shader program.
+  // unsigned int vertShader = glCreateShader(GL_VERTEX_SHADER);
+  // unsigned int fragShader = glCreateShader(GL_FRAGMENT_SHADER);
+  
+  // TODO: Make mesh class
+  // Add meshes.
+  unsigned int vao, vbo;
+  glGenVertexArrays(1, &vao);
+  glGenBuffers(1, &vbo);
+  glBindVertexArray(vao);
+  glBindBuffer(GL_ARRAY_BUFFER, vbo);
+  glBufferData(GL_ARRAY_BUFFER, Meshes::PlainTri::size, Meshes::PlainTri::vertices, GL_STATIC_DRAW);
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0));
+  glEnableVertexAttribArray(0);
+  glBindVertexArray(0);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
