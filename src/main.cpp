@@ -2,8 +2,6 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "leekdefaults.h"
-#include "stb_image.h"
-#include "cgltf.h"
 
 #include "window.h"
 #include "material.h"
@@ -32,12 +30,6 @@ int main()
   glfwGetFramebufferSize(window.WindowPtr(), &width, &height);
   glViewport(0, 0, width, height);
 
-  // Load, compile, and link shader program.
-  // unsigned int vertShader = glCreateShader(GL_VERTEX_SHADER);
-  // unsigned int fragShader = glCreateShader(GL_FRAGMENT_SHADER);
-  
-  // TODO: Make mesh class
-  // Add meshes.
   unsigned int vao, vbo;
   glGenVertexArrays(1, &vao);
   glGenBuffers(1, &vbo);

@@ -21,7 +21,7 @@ namespace Meshes
     };
 
     inline constexpr unsigned int length = sizeof(vertices) / (sizeof(float) * 3);
-    inline constexpr std::size_t sizeof(vertices);
+    inline constexpr std::size_t size = sizeof(vertices);
   }
 
   namespace TexTri
@@ -35,7 +35,7 @@ namespace Meshes
     };
 
     inline constexpr unsigned int length = sizeof(vertices) / (sizeof(float) * 5);
-    inline constexpr std::size_t sizeof(vertices);
+    inline constexpr std::size_t size = sizeof(vertices);
   }
 
   namespace TexRect
@@ -49,7 +49,7 @@ namespace Meshes
     };
 
     inline constexpr unsigned int length = sizeof(vertices) / (sizeof(float) * 5);
-    inline constexpr std::size_t sizeof(vertices);
+    inline constexpr std::size_t size = sizeof(vertices);
   }
 
   namespace TexCube
@@ -100,7 +100,7 @@ namespace Meshes
     };
 
     inline constexpr unsigned int length = sizeof(vertices) / (sizeof(float) * 5);
-    inline constexpr std::size_t sizeof(vertices);
+    inline constexpr std::size_t size = sizeof(vertices);
   }
 }
 

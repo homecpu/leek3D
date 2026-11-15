@@ -13,6 +13,8 @@ target_sources(leek3D
   PRIVATE 
     src/main.cpp
     src/window.cpp
+    src/camera.cpp
+    src/material.cpp
 
     src/stb_image.cpp
     src/cgltf.cpp

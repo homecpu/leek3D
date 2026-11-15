@@ -7,7 +7,7 @@ class Material
 {
   private:
   unsigned int shader{};
-  void Compile(std::string vertex, std::string fragment);
+  void Compile(const char* vertex, const char* fragment);
   
   public:
   Material(const char* path);

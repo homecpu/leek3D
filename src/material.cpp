@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <glad/glad.h>
 #include "material.h"
 
 Material::Material(const char* path)
@@ -9,7 +10,7 @@ Material::Material(const char* path)
 
 Material::Material(std::string path)
 {
-  LoadShader(path);
+  LoadShader(path.c_str());
 }
 
 void Material::LoadShader(const char* path)
@@ -36,13 +37,13 @@ void Material::LoadShader(const char* path)
       continue;
     }
 
-    *current.append(line + '\n');
+    current->append(line + '\n');
   }
 
-  Compile(vsrc, fsrc);
+  Compile(vsrc.c_str(), fsrc.c_str());
 }
 
-void Material::Compile(std::string vertex, std::string fragment)
+void Material::Compile(const char* vertex, const char* fragment)
 {
   unsigned int vert = glCreateShader(GL_VERTEX_SHADER);
   glShaderSource(vert, 1, &vertex, NULL);
