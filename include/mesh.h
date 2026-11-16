@@ -1,6 +1,9 @@
 #ifndef MESH_H
 #define MESH_H
 
+#include <string>
+#include "cgltf.h"
+
 class Material;
 
 class Mesh
@@ -9,10 +12,16 @@ class Mesh
   unsigned int vao{};
   Material material{};
 
+  void LoadDefault();
+  void LoadGLTF(cgltf_data* data);
+
   public:
   Mesh();
   Mesh(const char* path);
-  Initialize();
+  Mesh(std::string path);
+  
+  void Initialize(std::string path);
+  void DrawMesh();
 }
 
 #endif
