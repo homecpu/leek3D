@@ -3,7 +3,8 @@
 
 Mesh::Mesh()
 {
-  Initialize("")
+  Initialize("");
+  material = Material("../src/shaders/unlit_tex.glsl");
 }
 
 Mesh::Mesh(const char* path)
@@ -58,4 +59,9 @@ void Mesh::Initialize(std::string path)
   }
 
   glBindVertexArray(0);
+}
+
+void Mesh::DrawMesh()
+{
+  glBindVertexArray(vao);
 }

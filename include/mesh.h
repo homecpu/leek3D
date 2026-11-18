@@ -11,6 +11,7 @@ class Mesh
   private:
   unsigned int vao{};
   Material material{};
+  // Add info on vertex data for drawing (size)
 
   void LoadDefault();
   void LoadGLTF(cgltf_data* data);
