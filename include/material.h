@@ -2,6 +2,7 @@
 #define MATERIAL_H
 
 #include <string>
+#include <glm/glm.hpp>
 
 class Material
 {
@@ -10,10 +11,19 @@ class Material
   void Compile(const char* vertex, const char* fragment);
   
   public:
+  Material();
   Material(const char* path);
   Material(std::string path);
   void LoadShader(const char* path);
   void UseMaterial();
+
+  // Rework this!
+  void SetInt(const char* name, int value);
+  void SetFloat(const char* name, float value);
+  void SetVec3(const char* name, float x, float y, float z);
+  void SetVec3(const char* name, glm::vec3 value);
+  void SetMat3(const char* name, glm::mat3 value);
+  void SetMat4(const char* name, glm::mat4 value);
 };
 
 #endif

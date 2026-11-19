@@ -3,14 +3,13 @@
 
 #include <string>
 #include "cgltf.h"
-
-class Material;
+#include "material.h"
 
 class Mesh
 {
   private:
   unsigned int vao{};
-  Material material{};
+  Material material;
   // Add info on vertex data for drawing (size)
 
   void LoadDefault();
@@ -23,6 +22,6 @@ class Mesh
   
   void Initialize(std::string path);
   void DrawMesh();
-}
+};
 
 #endif

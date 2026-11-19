@@ -4,7 +4,7 @@
 #include "leekdefaults.h"
 
 #include "window.h"
-#include "material.h"
+#include "actor.h"
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
 void FramebufferResize(GLFWwindow* window, int width, int height);
@@ -30,18 +30,7 @@ int main()
   glfwGetFramebufferSize(window.WindowPtr(), &width, &height);
   glViewport(0, 0, width, height);
 
-  unsigned int vao, vbo;
-  glGenVertexArrays(1, &vao);
-  glGenBuffers(1, &vbo);
-  glBindVertexArray(vao);
-  glBindBuffer(GL_ARRAY_BUFFER, vbo);
-  glBufferData(GL_ARRAY_BUFFER, Meshes::PlainTri::size, Meshes::PlainTri::vertices, GL_STATIC_DRAW);
-  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0));
-  glEnableVertexAttribArray(0);
-  glBindVertexArray(0);
-
-  Material mat("../src/shaders/unlit.glsl");
-  mat.UseMaterial();
+  Actor actor{};
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
@@ -52,8 +41,7 @@ int main()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
 
-    glBindVertexArray(vao);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    actor.Draw();
     
     window.SwapBuffers();    
   }

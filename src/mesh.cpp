@@ -1,10 +1,12 @@
+#include <iostream>
+#include <glad/glad.h>
 #include "mesh.h"
 #include "leekdefaults.h"
 
 Mesh::Mesh()
 {
   Initialize("");
-  material = Material("../src/shaders/unlit_tex.glsl");
+  material = Material("../src/shaders/unlit.glsl");
 }
 
 Mesh::Mesh(const char* path)
@@ -19,11 +21,12 @@ Mesh::Mesh(std::string path)
 
 void Mesh::LoadDefault()
 {
-  glBufferData(GL_ARRAY_BUFFER, Meshes::TexCube::size, Meshes::TexCube::vertices, GL_STATIC_DRAW);
-  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(0));
-  glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+  glBufferData(GL_ARRAY_BUFFER, Meshes::PlainTri::size, Meshes::PlainTri::vertices, GL_STATIC_DRAW);
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0));
+  // glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(0));
+  // glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
   glEnableVertexAttribArray(0);
-  glEnableVertexAttribArray(1);
+  // glEnableVertexAttribArray(1);
 }
 
 void Mesh::LoadGLTF(cgltf_data* data)
@@ -45,9 +48,9 @@ void Mesh::Initialize(std::string path)
     LoadDefault();
   }
   else{
-    cgltf_options options = {0};
+    cgltf_options options{};
     cgltf_data* data = NULL;
-    cgltf_result result = cgltf_parse_file(&options, path, &data);
+    cgltf_result result = cgltf_parse_file(&options, path.c_str(), &data);
     if(result != cgltf_result_success){
       std::cerr << "Failed to load mesh at: " << path << '\n';
       LoadDefault();
@@ -63,5 +66,7 @@ void Mesh::Initialize(std::string path)
 
 void Mesh::DrawMesh()
 {
+  material.UseMaterial();
   glBindVertexArray(vao);
+  glDrawArrays(GL_TRIANGLES, 0, 3);
 }

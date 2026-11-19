@@ -11,14 +11,16 @@ add_executable(leek3D)
 
 target_sources(leek3D 
   PRIVATE 
+    src/stb_image.cpp
+    src/cgltf.cpp
+    src/glad.c
+    
     src/main.cpp
     src/window.cpp
     src/camera.cpp
     src/material.cpp
-
-    src/stb_image.cpp
-    src/cgltf.cpp
-    src/glad.c
+    src/mesh.cpp
+    src/actor.cpp
 )
   
 target_link_libraries(leek3D glfw OpenGL::GL glm::glm)

@@ -1,7 +1,14 @@
 #include <iostream>
 #include <fstream>
 #include <glad/glad.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 #include "material.h"
+
+Material::Material()
+{
+  LoadShader("../src/shaders/unlit.glsl");
+}
 
 Material::Material(const char* path)
 {
@@ -83,4 +90,34 @@ void Material::Compile(const char* vertex, const char* fragment)
 void Material::UseMaterial()
 {
   glUseProgram(shader);
+}
+
+void Material::SetInt(const char* name, int value)
+{
+  glUniform1i(glGetUniformLocation(shader, name), value);
+}
+
+void Material::SetFloat(const char* name, float value)
+{
+  glUniform1f(glGetUniformLocation(shader, name), value);
+}
+
+void Material::SetVec3(const char* name, float x, float y, float z)
+{
+  glUniform3f(glGetUniformLocation(shader, name), x, y, z);
+}
+
+void Material::SetVec3(const char* name, glm::vec3 value)
+{
+  glUniform3fv(glGetUniformLocation(shader, name), 1, glm::value_ptr(value));
+}
+
+void Material::SetMat3(const char* name, glm::mat3 value)
+{
+  glUniformMatrix3fv(glGetUniformLocation(shader, name), 1, GL_FALSE, glm::value_ptr(value));
+}
+
+void Material::SetMat4(const char* name, glm::mat4 value)
+{
+  glUniformMatrix4fv(glGetUniformLocation(shader, name), 1, GL_FALSE, glm::value_ptr(value));
 }
