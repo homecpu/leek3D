@@ -1,6 +1,7 @@
 #ifndef MESH_H
 #define MESH_H
 
+#include <vector>
 #include <string>
 #include "cgltf.h"
 #include "material.h"
@@ -9,8 +10,11 @@ class Mesh
 {
   private:
   unsigned int vao{};
+  unsigned int vbo{};
+  std::vector<float> vertices{};
+  std::vector<int> indices{};
+  
   Material material;
-  // Add info on vertex data for drawing (size)
 
   void LoadDefault();
   void LoadGLTF(cgltf_data* data);

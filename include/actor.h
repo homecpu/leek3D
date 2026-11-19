@@ -14,6 +14,7 @@ class Actor
   glm::vec3 position{};
 
   Actor();
+  void AddMesh(const char* path);
   void Draw();
 };
 

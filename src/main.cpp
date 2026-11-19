@@ -9,6 +9,12 @@
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
 void FramebufferResize(GLFWwindow* window, int width, int height);
 
+namespace global
+{
+  Camera camera{};
+  glm::mat4 projection{};
+}
+
 int main()
 {
   std::cout << "Hello, computer!" << '\n';
@@ -40,6 +46,7 @@ int main()
   {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
+    ProcessInput(window.WindowPtr());
 
     actor.Draw();
     
@@ -49,9 +56,38 @@ int main()
   return 0;
 }
 
+void ProcessInput(GLFWwindow* window)
+{
+  static float prevTime{};
+  float frameTime = glfwGetTime();
+  float deltaTime = frameTime - prevTime;
+  prevTime = frameTime;
+  
+  // Camera movement.
+  glm::vec3 velocity{};
+
+  if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+    velocity.z += 1.0f;
+  if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+    velocity.z -= 1.0f;
+  if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+    velocity.x += 1.0f;
+  if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+    velocity.x -= 1.0f;
+  if(glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
+    velocity.y += 1.0f;
+  if(glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
+    velocity.y -= 1.0f;
+
+  float speed = deltaTime * velocity;
+  global::camera.Move(speed);
+}
+
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
   std::cout << "Key pressed" << '\n';
+  if(key == GLFW_ESCAPE && action == GLFW_PRESS)
+    glfwSetWindowShouldClose(window, true);
 }
 
 void FramebufferResize(GLFWwindow* window, int width, int height)

@@ -2,6 +2,7 @@
 #define LEEKDEFAULTS_H
 
 // Default data accessible wherever needed.
+// TODO: Change to structs and instantiate for better use and differentiation?
 
 namespace Meshes
 {
