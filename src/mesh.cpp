@@ -26,11 +26,6 @@ void Mesh::LoadDefault()
   glEnableVertexAttribArray(0);
 }
 
-void Mesh::LoadGLTF(cgltf_data* data)
-{
-  // load stuff
-}
-
 void Mesh::Initialize(std::string path)
 {
   unsigned int vbo{};
@@ -45,17 +40,7 @@ void Mesh::Initialize(std::string path)
     LoadDefault();
   }
   else{
-    cgltf_options options{};
-    cgltf_data* data = NULL;
-    cgltf_result result = cgltf_parse_file(&options, path.c_str(), &data);
-    if(result != cgltf_result_success){
-      std::cerr << "Failed to load mesh at: " << path << '\n';
-      LoadDefault();
-    }
-    else{
-      LoadGLTF(data);
-      cgltf_free(data);
-    }
+
   }
 
   glBindVertexArray(0);

@@ -12,7 +12,6 @@ add_executable(leek3D)
 target_sources(leek3D 
   PRIVATE 
     src/stb_image.cpp
-    src/cgltf.cpp
     src/glad.c
     
     src/main.cpp

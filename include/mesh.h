@@ -3,7 +3,6 @@
 
 #include <vector>
 #include <string>
-#include "cgltf.h"
 #include "material.h"
 
 class Mesh
@@ -17,7 +16,6 @@ class Mesh
   Material material;
 
   void LoadDefault();
-  void LoadGLTF(cgltf_data* data);
 
   public:
   Mesh();

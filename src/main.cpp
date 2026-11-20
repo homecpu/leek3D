@@ -2,6 +2,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+#include "camera.h"
 #include "window.h"
 #include "actor.h"
 
@@ -16,6 +17,7 @@
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
 void FramebufferResize(GLFWwindow* window, int width, int height);
+void ProcessInput(GLFWwindow* window);
 
 namespace global
 {
@@ -87,14 +89,14 @@ void ProcessInput(GLFWwindow* window)
   if(glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
     velocity.y -= 1.0f;
 
-  float speed = deltaTime * velocity;
+  glm::vec3 speed = deltaTime * velocity;
   global::camera.Move(speed);
 }
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
   std::cout << "Key pressed" << '\n';
-  if(key == GLFW_ESCAPE && action == GLFW_PRESS)
+  if(key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
     glfwSetWindowShouldClose(window, true);
 }
 
