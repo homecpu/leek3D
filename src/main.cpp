@@ -1,7 +1,6 @@
 #include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include "leekdefaults.h"
 
 #include "window.h"
 #include "actor.h"
