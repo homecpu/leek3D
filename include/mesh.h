@@ -1,29 +1,43 @@
 #ifndef MESH_H
 #define MESH_H
 
+#include <glm/glm.hpp>
 #include <vector>
 #include <string>
-#include "material.h"
+
+struct Vertex
+{
+  glm::vec3 position{};
+  glm::vec3 normal{};
+  glm::vec2 texcoord{};
+};
+
+struct Texture
+{
+  unsigned int id{};
+  std::string type{};
+};
+
+class Material;
 
 class Mesh
 {
   private:
   unsigned int vao{};
   unsigned int vbo{};
-  std::vector<float> vertices{};
-  std::vector<int> indices{};
+  unsigned int ebo{};
+  std::vector<Vertex> vertices{};
+  std::vector<Texture> textures{};
+  std::vector<unsigned int> indices{};
   
-  Material material;
-
   void LoadDefault();
 
   public:
-  Mesh();
-  Mesh(const char* path);
-  Mesh(std::string path);
+    Mesh();
+    Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
   
-  void Initialize(std::string path);
-  void DrawMesh();
+  void Initialize();
+  void DrawMesh(Material &material);
 };
 
 #endif
