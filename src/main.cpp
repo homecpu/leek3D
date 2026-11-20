@@ -5,6 +5,15 @@
 #include "window.h"
 #include "actor.h"
 
+/*
+  TODO:
+  Load mesh data using Assimp.
+  Skybox.
+  Scene graph.
+  AABB collision detection.
+  Particle System.
+*/
+
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
 void FramebufferResize(GLFWwindow* window, int width, int height);
 
