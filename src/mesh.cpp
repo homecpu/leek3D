@@ -6,7 +6,7 @@
 
 Mesh::Mesh()
 {
-  
+  LoadDefault();
 }
 
 Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
@@ -17,9 +17,29 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std:
 
 void Mesh::LoadDefault()
 {
-  glBufferData(GL_ARRAY_BUFFER, Meshes::PlainTri::size, Meshes::PlainTri::vertices, GL_STATIC_DRAW);
-  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0));
-  glEnableVertexAttribArray(0);
+  // Vertices.
+  int index = 0;
+  std::vector<Vertex> verts(Meshes::DefaultCube::length);
+  for(int i = 0; i < verts.size(); i++)
+  {
+    verts[i].position.x = Meshes::DefaultCube::vertices[index];
+    verts[i].position.y = Meshes::DefaultCube::vertices[index +1];
+    verts[i].position.z = Meshes::DefaultCube::vertices[index +2];
+
+    verts.[i].normal.x = Meshes::DefaultCube::vertices[index +3]; 
+    verts.[i].normal.y = Meshes::DefaultCube::vertices[index +4];
+    verts.[i].normal.z = Meshes::DefaultCube::vertices[index +5];
+    
+    verts[i].texcoord.x = Meshes::DefaultCube:vertices[index +6];
+    verts[i].texcoord.y = Meshes::DefaultCube:vertices[index +7];
+
+    index += 8;
+  }
+
+  vertices = verts;
+
+  // Indices.
+  
 }
 
 void Mesh::Initialize()
@@ -71,6 +91,6 @@ void Mesh::DrawMesh(Material &material)
 
   // Draw mesh.
   glBindVertexArray(vao);
-  glBindElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
+  glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
   glBindVertexArray(0);
 }

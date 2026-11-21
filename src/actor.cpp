@@ -3,15 +3,20 @@
 
 Actor::Actor()
 {
-  
+
 }
 
 void Actor::Draw()
 {
-  mesh.DrawMesh();
+  model.Draw(material);
 }
 
-void Actor::AddMesh(const char* path)
+void Actor::AddModel(const char* path)
 {
-  mesh = Mesh(path);
+  model = Model(path);
+}
+
+void Actor::AddMaterial(const char* path)
+{
+  material = Material(path);
 }

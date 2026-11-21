@@ -20,7 +20,8 @@ target_sources(leek3D
     src/camera.cpp
     src/material.cpp
     src/mesh.cpp
+    src/model.cpp
     src/actor.cpp
 )
-  
+
 target_link_libraries(leek3D glfw OpenGL::GL glm::glm assimp::assimp)
