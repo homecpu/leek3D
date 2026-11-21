@@ -9,5 +9,6 @@ pkgs.mkShell
     cmake
     gcc
     pkg-config
+    assimp
   ];
 }
