@@ -4,8 +4,8 @@
 #include <string>
 #include <vector>
 #include <assimp/scene.h>
+#include "mesh.h"
 
-class Mesh;
 class Material;
 
 class Model
@@ -24,6 +24,6 @@ class Model
   Model();
   Model(std::string path);
   void Draw(Material &material);
-}
+};
 
 #endif

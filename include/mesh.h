@@ -31,7 +31,7 @@ class Mesh
   std::vector<Texture> textures{};
   std::vector<unsigned int> indices{};
   
-  void LoadDefault();
+  // void LoadDefault();
 
   public:
     Mesh();

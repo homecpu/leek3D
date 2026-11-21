@@ -1,4 +1,5 @@
 #include <iostream>
+#include <glad/glad.h>
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
@@ -10,7 +11,7 @@
 
 Model::Model()
 {
-  DefaultModel();
+  LoadModel("../res/models/cube/Cube.obj");
 }
 
 Model::Model(std::string path)
@@ -21,10 +22,10 @@ Model::Model(std::string path)
 void Model::Draw(Material &material)
 {
   for(int i = 0; i < meshes.size(); i++)
-    meshes[i].Draw(material);
+    meshes[i].DrawMesh(material);
 }
 
-void LoadModel(std::string path)
+void Model::LoadModel(std::string path)
 {
   Assimp::Importer importer{};
   const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs);
@@ -37,7 +38,7 @@ void LoadModel(std::string path)
   ProcessNode(scene->mRootNode, scene);
 }
 
-void ProcessNode(aiNode* node, const aiScene* scene)
+void Model::ProcessNode(aiNode* node, const aiScene* scene)
 {
   // Process all the node's meshes.
   for(int i = 0; i < node->mNumMeshes; i++){
@@ -52,7 +53,7 @@ void ProcessNode(aiNode* node, const aiScene* scene)
     ProcessNode(node->mChildren[i], scene);
 }
 
-Mesh ProcessMesh(aiMesh* mesh, const aiScene* scene)
+Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 {
   std::vector<Vertex> vertices{};
   std::vector<unsigned int> indices{};
@@ -82,11 +83,11 @@ Mesh ProcessMesh(aiMesh* mesh, const aiScene* scene)
     }
 
     vertex.position = pos;
-    vertex.normals = norm;
+    vertex.normal = norm;
     vertex.texcoord = coords;
     vertices.push_back(vertex);
   }
-
+  
   // Indices.
   for(int i = 0; i < mesh->mNumFaces; i++){
     aiFace face = mesh->mFaces[i];
@@ -102,11 +103,11 @@ Mesh ProcessMesh(aiMesh* mesh, const aiScene* scene)
     textures.insert(textures.end(), diffMaps.begin(), diffMaps.end());
     textures.insert(textures.end(), specMaps.begin(), specMaps.end());
   }
-
+ 
   return Mesh(vertices, indices, textures);
 }
 
-std::vector<Texture> LoadTextures(aiMaterial* mat, aiTextureType type, std::string name)
+std::vector<Texture> Model::LoadTextures(aiMaterial* mat, aiTextureType type, std::string name)
 {
   std::vector<Texture> textures{};
   for(int i = 0; i < mat->GetTextureCount(type); i++){
@@ -116,7 +117,7 @@ std::vector<Texture> LoadTextures(aiMaterial* mat, aiTextureType type, std::stri
     
     tex.id = LoadTexFile(str.C_Str());
     tex.type = name;
-    tex.path = str;
+    tex.path = str.C_Str();
     textures.push_back(tex);
   }
 
@@ -129,7 +130,6 @@ unsigned int Model::LoadTexFile(const char* path)
   fileName = directory + '/' + fileName;
 
   int width, height, channels;
-  stbi_set_flip_vertically_on_load(true);
   unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &channels, 0);
   if(!data){
     std::cerr << "ERROR::STBI: Failed to load image data at " << fileName << '\n';
@@ -148,11 +148,11 @@ unsigned int Model::LoadTexFile(const char* path)
   glGenTextures(1, &texID);
   glBindTexture(GL_TEXTURE_2D, texID);
   glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
-  glGenerateMipMap(GL_TEXTURE_2D);
-  glTexParamteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-  glTexParamteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-  glTexParamteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-  glTexParamteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+  glGenerateMipmap(GL_TEXTURE_2D);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
   // glBindTexture(GL_TEXTURE_2D, 0);
 
   stbi_image_free(data);

@@ -4,10 +4,10 @@
 #include "material.h"
 #include "leekdefaults.h"
 
-Mesh::Mesh()
-{
-  LoadDefault();
-}
+// Mesh::Mesh()
+// {
+//   LoadDefault();
+// }
 
 Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
 : vertices(vertices), indices(indices), textures(textures)
@@ -15,32 +15,32 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std:
   Initialize();
 }
 
-void Mesh::LoadDefault()
-{
-  // Vertices.
-  int index = 0;
-  std::vector<Vertex> verts(Meshes::DefaultCube::length);
-  for(int i = 0; i < verts.size(); i++)
-  {
-    verts[i].position.x = Meshes::DefaultCube::vertices[index];
-    verts[i].position.y = Meshes::DefaultCube::vertices[index +1];
-    verts[i].position.z = Meshes::DefaultCube::vertices[index +2];
+// void Mesh::LoadDefault()
+// {
+//   // Vertices.
+//   int index = 0;
+//   std::vector<Vertex> verts(Meshes::DefaultCube::length);
+//   for(int i = 0; i < verts.size(); i++)
+//   {
+//     verts[i].position.x = Meshes::DefaultCube::vertices[index];
+//     verts[i].position.y = Meshes::DefaultCube::vertices[index +1];
+//     verts[i].position.z = Meshes::DefaultCube::vertices[index +2];
 
-    verts.[i].normal.x = Meshes::DefaultCube::vertices[index +3]; 
-    verts.[i].normal.y = Meshes::DefaultCube::vertices[index +4];
-    verts.[i].normal.z = Meshes::DefaultCube::vertices[index +5];
+//     verts.[i].normal.x = Meshes::DefaultCube::vertices[index +3]; 
+//     verts.[i].normal.y = Meshes::DefaultCube::vertices[index +4];
+//     verts.[i].normal.z = Meshes::DefaultCube::vertices[index +5];
     
-    verts[i].texcoord.x = Meshes::DefaultCube:vertices[index +6];
-    verts[i].texcoord.y = Meshes::DefaultCube:vertices[index +7];
+//     verts[i].texcoord.x = Meshes::DefaultCube:vertices[index +6];
+//     verts[i].texcoord.y = Meshes::DefaultCube:vertices[index +7];
 
-    index += 8;
-  }
+//     index += 8;
+//   }
 
-  vertices = verts;
+//   vertices = verts;
 
-  // Indices.
+//   // Indices.
   
-}
+// }
 
 void Mesh::Initialize()
 {
@@ -60,9 +60,9 @@ void Mesh::Initialize()
   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(0));
   glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(offsetof(Vertex, normal)));
   glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)(offsetof(Vertex, texcoord)));
-  glEnableVertexAttrib(0);
-  glEnableVertexAttrib(1);
-  glEnableVertexAttrib(2);
+  glEnableVertexAttribArray(0);
+  glEnableVertexAttribArray(1);
+  glEnableVertexAttribArray(2);
 
   glBindVertexArray(0);
 }
@@ -75,8 +75,8 @@ void Mesh::DrawMesh(Material &material)
   // Bind textures and set tex uniforms.
   for(int i = 0; i < textures.size(); i++){
     glActiveTexture(GL_TEXTURE0 + i);
-    string number{};
-    string name = textures[i].type;
+    std::string number{};
+    std::string name = textures[i].type;
 
     if(name == "diffuse")
       number = std::to_string(nDiff++);
@@ -87,9 +87,10 @@ void Mesh::DrawMesh(Material &material)
     material.SetInt(("material." + name + number).c_str(), i);
   }
 
-  glActiveTexture(GL_TEXTURE0);
+  // glActiveTexture(GL_TEXTURE0);
 
   // Draw mesh.
+  material.UseMaterial();
   glBindVertexArray(vao);
   glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
   glBindVertexArray(0);

@@ -1,6 +1,8 @@
 #include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include "camera.h"
 #include "window.h"
@@ -8,7 +10,6 @@
 
 /*
   TODO:
-  Load mesh data using Assimp.
   Skybox.
   Scene graph.
   AABB collision detection.
@@ -27,7 +28,7 @@ namespace global
 
 int main()
 {
-  std::cout << "Hello, computer!" << '\n';
+  std::cout << "Welcome to leek3D!" << '\n';
   
   Window window("leek3D", 1600, 900);
 
@@ -47,6 +48,9 @@ int main()
   glViewport(0, 0, width, height);
 
   Actor actor{};
+  glm::mat4 M = glm::mat4(1.0f);
+  M = glm::translate(M, glm::vec3(0.0f, 0.0f, 5.0f));
+  global::projection = glm::perspective(glm::radians(60.0f), 1600.0f / 900.0f, 0.1f, 100.0f);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
@@ -57,7 +61,8 @@ int main()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
     ProcessInput(window.WindowPtr());
-
+      
+    actor.SetTransform(M, global::camera.GetView(), global::projection);
     actor.Draw();
     
     window.SwapBuffers();    
@@ -81,9 +86,9 @@ void ProcessInput(GLFWwindow* window)
   if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
     velocity.z -= 1.0f;
   if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
-    velocity.x += 1.0f;
-  if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
     velocity.x -= 1.0f;
+  if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+    velocity.x += 1.0f;
   if(glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
     velocity.y += 1.0f;
   if(glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
@@ -95,7 +100,6 @@ void ProcessInput(GLFWwindow* window)
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
-  std::cout << "Key pressed" << '\n';
   if(key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
     glfwSetWindowShouldClose(window, true);
 }

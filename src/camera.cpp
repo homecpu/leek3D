@@ -36,7 +36,6 @@ void Camera::Move(glm::vec3 direction)
   right = normalize(cross(globalUp, forward));
   glm::vec3 dir = direction.z*forward + direction.x*right + direction.y*up;
   position += dir * speed;
-  std::cout << position.x << position.y << position.z  << '\n';
 }
 
 glm::mat4 Camera::GetView()

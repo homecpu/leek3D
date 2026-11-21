@@ -7,7 +7,7 @@
 
 Material::Material()
 {
-  LoadShader("../src/shaders/unlit.glsl");
+  LoadShader("../src/shaders/unlit_tex.glsl");
 }
 
 Material::Material(const char* path)

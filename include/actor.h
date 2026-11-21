@@ -16,8 +16,9 @@ class Actor
   glm::vec3 position{};
 
   Actor();
-  void AddMesh(const char* path);
+  void AddModel(const char* path);
   void AddMaterial(const char* path);
+  void SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P);
   void Draw();
 };
 
