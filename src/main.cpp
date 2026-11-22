@@ -11,6 +11,7 @@
 /*
   TODO:
   Skybox.
+  Shadows.
   Scene graph.
   AABB collision detection.
   Particle System.
@@ -49,7 +50,7 @@ int main()
 
   Actor actor{};
   glm::mat4 M = glm::mat4(1.0f);
-  M = glm::translate(M, glm::vec3(0.0f, 0.0f, 5.0f));
+  M = glm::translate(M, glm::vec3(0.0f, 0.0f, -5.0f));
   global::projection = glm::perspective(glm::radians(60.0f), 1600.0f / 900.0f, 0.1f, 100.0f);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);

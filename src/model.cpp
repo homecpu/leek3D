@@ -114,11 +114,25 @@ std::vector<Texture> Model::LoadTextures(aiMaterial* mat, aiTextureType type, st
     aiString str;
     Texture tex{};
     mat->GetTexture(type, i, &str);
+    bool skip = false;
+
+    // If material already loaded, don't load again.
+    for(int j = 0; j < loadedTextures.size(); j++){
+      if(std::strcmp(loadedTextures[j].path.data(), str.C_Str()) == 0){
+        textures.push_back(loadedTextures[j]);
+        skip = true;
+        break;
+      }
+    }
+
+    if(skip)
+      continue;
     
     tex.id = LoadTexFile(str.C_Str());
     tex.type = name;
     tex.path = str.C_Str();
     textures.push_back(tex);
+    loadedTextures.push_back(tex);
   }
 
   return textures;
