@@ -13,6 +13,7 @@ class Model
   private:
   std::string directory{};
   std::vector<Mesh> meshes{};
+  std::vector<Texture> textures{};
 
   void LoadModel(std::string path);
   void ProcessNode(aiNode* node, const aiScene* scene);
