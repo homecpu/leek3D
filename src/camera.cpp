@@ -8,6 +8,9 @@ Camera::Camera()
   forward = glm::vec3(0.0f, 0.0f, -1.0f);
   right = glm::normalize(glm::cross(globalUp, forward));
   up = glm::cross(forward, right);
+
+  pitch = 0.0f;
+  yaw = 0.0f;
 }
 
 Camera::Camera(glm::vec3 pos)
@@ -16,6 +19,9 @@ Camera::Camera(glm::vec3 pos)
   forward = glm::vec3(0.0f, 0.0f, -1.0f);
   right = glm::normalize(glm::cross(globalUp, forward));
   up = glm::cross(forward, right);
+  
+  pitch = 0.0f;
+  yaw = 0.0f;
 }
 
 Camera::Camera(float x, float y, float z)
@@ -24,6 +30,9 @@ Camera::Camera(float x, float y, float z)
   forward = glm::vec3(0.0f, 0.0f, -1.0f);
   right = glm::normalize(glm::cross(globalUp, forward));
   up = glm::cross(forward, right);
+  
+  pitch = 0.0f;
+  yaw = 0.0f;
 }
 
 void Camera::SetSpeed(float inSpeed)
@@ -38,9 +47,22 @@ void Camera::Move(glm::vec3 direction)
   position += dir * speed;
 }
 
+void Camera::Rotate(float x, float y)
+{
+  yaw += x;
+  pitch -= y;
+  if(pitch > 89.0f) pitch = 89.0f;
+  if(pitch < -89.0f) pitch = -89.0f;
+
+  glm::vec3 direction{};
+  direction.x = glm::cos(glm::radians(pitch)) * glm::cos(glm::radians(yaw));
+  direction.y = glm::sin(glm::radians(pitch));
+  direction.z = glm::cos(glm::radians(pitch)) * glm::sin(glm::radians(yaw));
+  forward = glm::normalize(direction);
+}
+
 glm::mat4 Camera::GetView()
 {
-  forward = glm::vec3(0.0f, 0.0f, -1.0f);
   glm::mat4 view = glm::lookAt(position, position + forward, globalUp);
   return view;
 }

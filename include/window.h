@@ -18,6 +18,7 @@ class Window
   void CloseWindow();
   bool GetClosing();
   GLFWwindow* WindowPtr();
+  ~Window();
 };
 
 #endif

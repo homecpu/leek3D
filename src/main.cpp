@@ -20,11 +20,21 @@
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
 void FramebufferResize(GLFWwindow* window, int width, int height);
 void ProcessInput(GLFWwindow* window);
+void MouseLook(GLFWwindow* window, double x, double y);
 
 namespace global
 {
   Camera camera{};
+  float aspect = 1600.0f / 900.0f;
   glm::mat4 projection{};
+}
+
+namespace input
+{
+  float prevX = 400.0f;
+  float prevY = 300.0f;
+  float sensitivity = 0.1f;
+  bool mouseFocused = true;
 }
 
 int main()
@@ -42,6 +52,7 @@ int main()
   // Register callbacks.
   glfwSetKeyCallback(window.WindowPtr(), Keyboard);
   glfwSetFramebufferSizeCallback(window.WindowPtr(), FramebufferResize);
+  glfwSetCursorPosCallback(window.WindowPtr(), MouseLook);
 
   // Initialize OpenGL viewport.
   int width, height;
@@ -49,8 +60,6 @@ int main()
   glViewport(0, 0, width, height);
 
   Actor actor{};
-  global::projection = glm::perspective(glm::radians(60.0f), 1600.0f / 900.0f, 0.1f, 100.0f);
-
   Skybox skybox{};
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
@@ -62,6 +71,8 @@ int main()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
     ProcessInput(window.WindowPtr());
+    
+    global::projection = glm::perspective(glm::radians(60.0f), global::aspect, 0.1f, 100.0f);
 
     skybox.SetTransform(global::camera.GetView(), global::projection);
     skybox.Draw();
@@ -71,11 +82,11 @@ int main()
     actor.SetTransform(M, global::camera.GetView(), global::projection);
     actor.Draw();
     
-    M = glm::translate(M, glm::vec3(0.0f, 0.0f, -5.0f));
+    M = glm::translate(M, glm::vec3(-3.0f, 0.0f, -5.0f));
     actor.SetTransform(M, global::camera.GetView(), global::projection);
     actor.Draw();
    
-    window.SwapBuffers();    
+    window.SwapBuffers();
   }
   
   return 0;
@@ -108,6 +119,24 @@ void ProcessInput(GLFWwindow* window)
   global::camera.Move(speed);
 }
 
+void MouseLook(GLFWwindow* window, double x, double y)
+{
+  if(!input::mouseFocused){
+    input::prevX = x;
+    input::prevY = y;
+  }
+
+  float xOffset = x - input::prevX;
+  float yOffset = y - input::prevY;
+  input::prevX = x;
+  input::prevY = y;
+
+  xOffset *= input::sensitivity;
+  yOffset *= input::sensitivity;
+  if(input::mouseFocused)
+    global::camera.Rotate(xOffset, yOffset);
+}
+
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
   if(key == GLFW_KEY_ESCAPE && action == GLFW_PRESS)
@@ -116,5 +145,6 @@ void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)
 
 void FramebufferResize(GLFWwindow* window, int width, int height)
 {
-  std::cout << "Framebuffer resized" << '\n';
+  glViewport(0, 0, width, height);
+  global::aspect = (float)width / (float)height;
 }

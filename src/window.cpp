@@ -50,3 +50,8 @@ GLFWwindow* Window::WindowPtr()
 {
   return window;
 }
+
+Window::~Window()
+{
+  glfwTerminate();
+}

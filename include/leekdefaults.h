@@ -158,7 +158,7 @@ namespace Meshes
   namespace Skybox
   {
     inline constexpr float vertices[] = {
-     // position
+     // position | also used as texcoord
     -1.0f,  1.0f, -1.0f,
     -1.0f, -1.0f, -1.0f,
      1.0f, -1.0f, -1.0f,

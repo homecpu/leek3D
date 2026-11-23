@@ -18,6 +18,9 @@ class Camera
   static constexpr glm::vec3 globalUp = glm::vec3(0.0f, 1.0f, 0.0f);
   float speed = 2.0f;
 
+  float pitch{};
+  float yaw{};
+
   float fov{};
   float aspect{};
   float nearClip{};
@@ -29,6 +32,7 @@ class Camera
   Camera(float x, float y, float z);
   void SetSpeed(float inSpeed);
   void Move(glm::vec3 direction);
+  void Rotate(float x, float y);
   glm::mat4 GetView();
   glm::mat4 GetProjection();
   float GetFOV();
