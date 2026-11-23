@@ -4,13 +4,13 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
-#include "camera.h"
 #include "window.h"
+#include "camera.h"
+#include "skybox.h"
 #include "actor.h"
 
 /*
   TODO:
-  Skybox.
   Shadows.
   Scene graph.
   AABB collision detection.
@@ -49,9 +49,9 @@ int main()
   glViewport(0, 0, width, height);
 
   Actor actor{};
-  glm::mat4 M = glm::mat4(1.0f);
-  M = glm::translate(M, glm::vec3(0.0f, 0.0f, -5.0f));
   global::projection = glm::perspective(glm::radians(60.0f), 1600.0f / 900.0f, 0.1f, 100.0f);
+
+  Skybox skybox{};
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
@@ -62,10 +62,19 @@ int main()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
     ProcessInput(window.WindowPtr());
-      
+
+    skybox.SetTransform(global::camera.GetView(), global::projection);
+    skybox.Draw();
+
+    glm::mat4 M = glm::mat4(1.0f);
+    M = glm::translate(M, glm::vec3(3.0f, 0.0f, 0.0f));    
     actor.SetTransform(M, global::camera.GetView(), global::projection);
     actor.Draw();
     
+    M = glm::translate(M, glm::vec3(0.0f, 0.0f, -5.0f));
+    actor.SetTransform(M, global::camera.GetView(), global::projection);
+    actor.Draw();
+   
     window.SwapBuffers();    
   }
   

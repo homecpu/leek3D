@@ -71,6 +71,7 @@ void Mesh::DrawMesh(Material &material)
 {
   unsigned int nDiff = 1;
   unsigned int nSpec = 1;
+  material.UseMaterial();
 
   // Bind textures and set tex uniforms.
   for(int i = 0; i < textures.size(); i++){
@@ -87,11 +88,9 @@ void Mesh::DrawMesh(Material &material)
     material.SetInt(("material." + name + number).c_str(), i);
   }
 
-  // glActiveTexture(GL_TEXTURE0);
-
   // Draw mesh.
-  material.UseMaterial();
   glBindVertexArray(vao);
   glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
   glBindVertexArray(0);
+  glActiveTexture(GL_TEXTURE0);
 }

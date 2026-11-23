@@ -1,14 +1,32 @@
 #ifndef SKYBOX_H
 #define SKYBOX_H
 
+#include <vector>
+#include <string>
+#include <glm/glm.hpp>
+#include "material.h"
+
+/*
+  TODO:
+  Optimize with early depth testing.
+*/
+
 class Skybox
 {
   private:
-  void Initialize(const char* path);
+  Material material;
+  std::vector<std::string> faces{};
+  unsigned int vao{};
+  unsigned int vbo{};
+  unsigned int texture{};
+  
+  void Initialize(std::string path);
 
   public:
   Skybox();
   Skybox(const char* path);
+  Skybox(std::string path);
+  void SetTransform(glm::mat4 V, glm::mat4 P);
   void Draw();
 };
 
