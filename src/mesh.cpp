@@ -84,7 +84,7 @@ void Mesh::DrawMesh(Material &material)
     else if(name == "specular")
       number = std::to_string(nSpec++);
 
-    glBindTexture(GL_TEXTURE0 + i, textures[i].id);
+    glBindTexture(GL_TEXTURE_2D, textures[i].id);
     material.SetInt(("material." + name + number).c_str(), i);
   }
 

@@ -7,6 +7,9 @@
 #include "material.h"
 
 /*
+  ASSETS:
+  Sky Textures by bumbadida on Itch.io
+
   TODO:
   Optimize with early depth testing.
 */

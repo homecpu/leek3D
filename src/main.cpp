@@ -60,7 +60,10 @@ int main()
   glViewport(0, 0, width, height);
 
   Actor actor{};
+  Actor ground{};
   Skybox skybox{};
+
+  ground.AddModel("../res/models/ground/ground.obj");
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
@@ -68,7 +71,7 @@ int main()
 
   while(!window.GetClosing())
   {
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glClear(GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
     ProcessInput(window.WindowPtr());
     
@@ -78,11 +81,16 @@ int main()
     skybox.Draw();
 
     glm::mat4 M = glm::mat4(1.0f);
-    M = glm::translate(M, glm::vec3(3.0f, 0.0f, 0.0f));    
+    M = glm::translate(M, glm::vec3(0.0f, -1.0f, 0.0f));    
+
+    ground.SetTransform(M, global::camera.GetView(), global::projection);
+    ground.Draw();
+    
+    M = glm::translate(M, glm::vec3(3.0f, 2.0f, 0.0f));    
     actor.SetTransform(M, global::camera.GetView(), global::projection);
     actor.Draw();
     
-    M = glm::translate(M, glm::vec3(-3.0f, 0.0f, -5.0f));
+    M = glm::translate(M, glm::vec3(-3.0f, 2.0f, -5.0f));
     actor.SetTransform(M, global::camera.GetView(), global::projection);
     actor.Draw();
    
