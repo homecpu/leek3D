@@ -23,6 +23,9 @@ target_sources(leek3D
     src/model.cpp
     src/actor.cpp
     src/skybox.cpp
+    src/light.cpp
+    src/directional_light.cpp
+    src/point_light.cpp
 )
 
 target_link_libraries(leek3D glfw OpenGL::GL glm::glm assimp::assimp)

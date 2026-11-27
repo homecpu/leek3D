@@ -4,11 +4,18 @@
 #include <string>
 #include <glm/glm.hpp>
 
+enum TexFilter
+{
+  Nearest,
+  Linear
+};
+
 class Material
 {
   private:
   unsigned int shader{};
   void Compile(const char* vertex, const char* fragment);
+  TexFilter filter{};
   
   public:
   Material();
@@ -16,6 +23,7 @@ class Material
   Material(std::string path);
   void LoadShader(const char* path);
   void UseMaterial();
+  void SetFilter(TexFilter inFilter);
 
   // Rework this!
   void SetInt(const char* name, int value);

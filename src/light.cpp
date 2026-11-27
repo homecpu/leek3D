@@ -1,0 +1,24 @@
+#include "light.h"
+
+Light::Light()
+: position(glm::vec3(0.0f)), ambient(glm::vec3(0.1f)), diffuse(glm::vec3(1.0f)), specular(glm::vec3(1.0f))
+{}
+
+Light::Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
+: position(pos), ambient(amb), diffuse(diff), specular(spec)
+{}
+
+glm::vec3 Light::Ambient()
+{
+  return ambient;
+}
+
+glm::vec3 Light::Diffuse()
+{
+  return diffuse;
+}
+
+glm::vec3 Light::Specular()
+{
+  return specular;
+}

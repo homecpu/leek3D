@@ -8,6 +8,7 @@
 #include "camera.h"
 #include "skybox.h"
 #include "actor.h"
+#include "directional_light.h"
 
 /*
   TODO:
@@ -15,6 +16,10 @@
   Scene graph.
   AABB collision detection.
   Particle System.
+
+  Move texture loading from model to material class.
+  Remove model requirement from actor.
+  Make lights inherit from actor.
 */
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);

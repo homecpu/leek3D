@@ -1,0 +1,13 @@
+#include "directional_light.h"
+
+DirectionalLight::DirectionalLight()
+: Light(), direction(1.0f, -0.45f, -1.0f)
+{
+  
+}
+
+DirectionalLight::DirectionalLight(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec, glm::vec3 dir)
+: Light(pos, amb, diff, spec), direction(dir)
+{
+  
+}

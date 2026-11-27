@@ -1,0 +1,22 @@
+#ifndef LIGHT_H
+#define LIGHT_H
+
+#include <glm/glm.hpp>
+
+class Light
+{
+  protected:
+  glm::vec3 position{};
+  glm::vec3 ambient{};
+  glm::vec3 diffuse{};
+  glm::vec3 specular{};
+
+  public:
+  Light();
+  Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec);
+  glm::vec3 Ambient();
+  glm::vec3 Diffuse();
+  glm::vec3 Specular();
+};
+
+#endif
