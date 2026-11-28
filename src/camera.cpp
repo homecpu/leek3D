@@ -92,3 +92,8 @@ void Camera::SetAspect(float inAspect)
 {
   aspect = inAspect;
 }
+
+glm::vec3 Camera::Position()
+{
+  return position;
+}

@@ -67,7 +67,10 @@ int main()
   Actor actor{};
   Actor ground{};
   Skybox skybox{};
+  DirectionalLight dLight{};
 
+  actor.AddMaterial("../src/shaders/lit_tex.glsl");
+  actor.AddDirLight(dLight);
   ground.AddModel("../res/models/ground/ground.obj");
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
@@ -85,18 +88,26 @@ int main()
     skybox.SetTransform(global::camera.GetView(), global::projection);
     skybox.Draw();
 
+    actor.SetCamPos(global::camera.Position());
+
     glm::mat4 M = glm::mat4(1.0f);
-    M = glm::translate(M, glm::vec3(0.0f, -1.0f, 0.0f));    
+    glm::mat3 N = glm::mat3(1.0f);
+    M = glm::translate(M, glm::vec3(0.0f, -1.0f, 0.0f)); 
+    N = glm::transpose(glm::inverse(M));
 
     ground.SetTransform(M, global::camera.GetView(), global::projection);
     ground.Draw();
     
-    M = glm::translate(M, glm::vec3(3.0f, 2.0f, 0.0f));    
+    M = glm::translate(M, glm::vec3(3.0f, 2.0f, 0.0f));
+    N = glm::transpose(glm::inverse(M));
     actor.SetTransform(M, global::camera.GetView(), global::projection);
+    actor.SetNorm(N);
     actor.Draw();
     
     M = glm::translate(M, glm::vec3(-3.0f, 2.0f, -5.0f));
+    N = glm::transpose(glm::inverse(M));
     actor.SetTransform(M, global::camera.GetView(), global::projection);
+    actor.SetNorm(N);
     actor.Draw();
    
     window.SwapBuffers();

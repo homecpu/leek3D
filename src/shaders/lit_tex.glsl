@@ -17,7 +17,7 @@ out vec2 texcoord;
 void main()
 {
   texcoord = aTexcoord;
-  fragPos = model * vec4(aPos, 1.0f);
+  fragPos = vec3(model * vec4(aPos, 1.0f));
   fragNorm = norm * aNorm;
   gl_Position = projection * view * model * vec4(aPos, 1.0f);
 }
@@ -31,52 +31,91 @@ struct Material
   sampler2D specular1;
 };
 
-struct Light
+struct DirectionalLight
+{
+  vec3 direction;
+  vec3 ambient;
+  vec3 diffuse;
+  vec3 specular;
+};
+
+struct PointLight
 {
   vec3 position;
   vec3 ambient;
   vec3 diffuse;
   vec3 specular;
-
-  float constant = 1.0f;
-  float linear = 0.09f;
-  float quadratic 0.032f;
+  float constant;
+  float linear;
+  float quadratic;
 };
 
 uniform Material material;
-uniform Light light;
+uniform DirectionalLight dLight;
+// uniform PointLight pLight;
 uniform vec3 camPos;
 
 in vec2 texcoord;
 in vec3 fragPos;
+in vec3 fragNorm;
 out vec4 fragColor;
+
+void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular);
+void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular);
 
 void main()
 {
   vec3 base = vec3(texture(material.diffuse1, texcoord));
   vec3 specMap = vec3(texture(material.specular1, texcoord));
   
-  // AMBIENT.
-  vec3 ambient = light.ambient;
-
-  // ATTENUATION.
-  float distance = length(light.position - fragPos);
-  float attenuation = 1 / (constant + (light.linear * distance) + (light.quadratic * distance * distance));
-
-  // DIFFUSE.
-  vec3 n = normalize(fragNorm);
-  vec3 lightDir = normalize(light.position - fragPos);
-  float diff = max(0.0f, dot(n, lightDir));
-  diff *= attenuation;
-  vec3 diffuse = diff * base * light.diffuse;
-
-  // SPECULAR.
   vec3 viewDir = normalize(camPos - fragPos);
-  vec3 r = reflect(-lightDir, n);
-  float spec = pow(max(0.0f, dot(viewDir, r)), 64);
-  spec *= attenuation;
-  vec3 specular = spec * specMap * light.specular;
+  vec3 n = normalize(fragNorm);
+  vec3 ambient = vec3(0.0f);
+  vec3 diffuse = vec3(0.0f);
+  vec3 specular = vec3(0.0f);
+
+  DirLighting(dLight, n, viewDir, ambient, diffuse, specular);
+  // PointLighting(pLight, n, viewDir, ambient, diffuse, specular);
+
+  ambient = ambient * base;
+  diffuse = diffuse * base;
+  specular = specular * specMap;
 
   vec3 color = ambient + diffuse + specular;
   fragColor = vec4(color, 1.0f);
+}
+
+void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular)
+{
+  // AMBIENT.
+  ambient += dirLight.ambient;
+
+  // DIFFUSE.
+  float diff = max(0.0f, dot(n, dirLight.direction));
+  diffuse += diff * dirLight.diffuse;
+
+  // SPECULAR.
+  vec3 r = reflect(dirLight.direction, n);
+  float spec = pow(max(0.0f, dot(viewDir, r)), 64);
+  specular += spec * dirLight.specular;
+}
+
+void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, out vec3 ambient, out vec3 diffuse, out vec3 specular)
+{
+  // AMBIENT.
+  ambient += pLight.ambient;
+
+  // ATTENUATION.
+  float d = length(pLight.position - fragPos);
+  float attenuation = 1 / (pLight.constant + (pLight.linear * d) + (pLight.quadratic * d * d));
+
+  // DIFFUSE.
+  vec3 lightDir = normalize(pLight.position - fragPos);
+  float diff = max(0.0f, dot(n, lightDir));
+  diffuse += diff * attenuation * pLight.diffuse;
+
+  // SPECULAR.
+  vec3 r = reflect(-lightDir, n);
+  float spec = pow(max(0.0f, dot(viewDir, r)), 64);
+  specular += spec * attenuation * pLight.specular;
 }

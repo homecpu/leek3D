@@ -11,3 +11,8 @@ DirectionalLight::DirectionalLight(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff,
 {
   
 }
+
+glm::vec3 DirectionalLight::Direction()
+{
+  return direction;
+}

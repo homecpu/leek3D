@@ -13,6 +13,11 @@ PointLight::PointLight(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 s
   
 }
 
+glm::vec3 PointLight::Position()
+{
+  return position;
+}
+
 float PointLight::Constant()
 {
   return constant;

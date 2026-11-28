@@ -13,6 +13,7 @@ class PointLight : public Light
   public:
   PointLight();
   PointLight(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec, float cons, float lin, float quad);
+  glm::vec3 Position();
 
   // attenuation coefficients.
   float Constant();

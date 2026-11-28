@@ -39,6 +39,7 @@ class Camera
   void SetFOV(float inFOV);
   float GetAspect();
   void SetAspect(float inAspect);
+  glm::vec3 Position();
 };
 
 #endif

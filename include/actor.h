@@ -5,6 +5,15 @@
 #include "model.h"
 #include "material.h"
 
+/*
+  TODO:
+  Refactor material into model class.
+  Rework system for sending lighting data to materials.
+*/
+
+class DirectionalLight;
+class PointLight;
+
 class Actor
 {
   private:
@@ -18,7 +27,11 @@ class Actor
   Actor();
   void AddModel(const char* path);
   void AddMaterial(const char* path);
+  void AddDirLight(DirectionalLight dLight);
+  void AddPointLight(PointLight pLight);
   void SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P);
+  void SetNorm(glm::mat3 N);
+  void SetCamPos(glm::vec3 camPos);
   void Draw();
 };
 
