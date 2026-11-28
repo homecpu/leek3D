@@ -77,6 +77,10 @@ void main()
   DirLighting(dLight, n, viewDir, ambient, diffuse, specular);
   // PointLighting(pLight, n, viewDir, ambient, diffuse, specular);
 
+  ambient = clamp(ambient, vec3(0.0f), vec3(1.0f));
+  diffuse = clamp(diffuse, vec3(0.0f), vec3(1.0f));
+  specular = clamp(specular, vec3(0.0f), vec3(1.0f));
+
   ambient = ambient * base;
   diffuse = diffuse * base;
   specular = specular * specMap;
@@ -100,7 +104,7 @@ void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 amb
   specular += spec * dirLight.specular;
 }
 
-void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, out vec3 ambient, out vec3 diffuse, out vec3 specular)
+void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular)
 {
   // AMBIENT.
   ambient += pLight.ambient;
