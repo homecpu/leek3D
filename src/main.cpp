@@ -10,9 +10,11 @@
 #include "actor.h"
 #include "directional_light.h"
 
+#include "scene.h"
+
 /*
   TODO:
-  Shadows.
+  PLANAR Shadows.
   Scene graph.
   AABB collision detection.
   Particle System.
@@ -29,7 +31,7 @@ void MouseLook(GLFWwindow* window, double x, double y);
 
 namespace global
 {
-  Camera camera{};
+  Camera* camera{};
   float aspect = 1600.0f / 900.0f;
   glm::mat4 projection{};
 }
@@ -45,7 +47,7 @@ namespace input
 int main()
 {
   std::cout << "Welcome to leek3D!" << '\n';
-  
+
   Window window("leek3D", 1600, 900);
 
   // Initialize glad.
@@ -68,10 +70,17 @@ int main()
   Actor ground{};
   Skybox skybox{};
   DirectionalLight dLight{};
+  Scene scene{};
+  global::camera = scene.CamPtr();
 
   actor.AddMaterial("../src/shaders/lit_tex.glsl");
-  actor.AddDirLight(dLight);
+  actor.SetPosition(glm::vec3(3.0f, 1.0f, 0.0f));
+  scene.AddActor(actor);
+  actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
+  scene.AddActor(actor);
   ground.AddModel("../res/models/ground/ground.obj");
+  ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
+  scene.AddActor(ground);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
@@ -79,40 +88,15 @@ int main()
 
   while(!window.GetClosing())
   {
-    glClear(GL_DEPTH_BUFFER_BIT);
     window.PollEvents();
     ProcessInput(window.WindowPtr());
-    
-    global::projection = glm::perspective(glm::radians(60.0f), global::aspect, 0.1f, 100.0f);
 
-    skybox.SetTransform(global::camera.GetView(), global::projection);
-    skybox.Draw();
-
-    actor.SetCamPos(global::camera.Position());
-
-    glm::mat4 M = glm::mat4(1.0f);
-    glm::mat3 N = glm::mat3(1.0f);
-    M = glm::translate(M, glm::vec3(0.0f, -1.0f, 0.0f)); 
-    N = glm::transpose(glm::inverse(M));
-
-    ground.SetTransform(M, global::camera.GetView(), global::projection);
-    ground.Draw();
-    
-    M = glm::translate(M, glm::vec3(3.0f, 2.0f, 0.0f));
-    N = glm::transpose(glm::inverse(M));
-    actor.SetTransform(M, global::camera.GetView(), global::projection);
-    actor.SetNorm(N);
-    actor.Draw();
-    
-    M = glm::translate(M, glm::vec3(-3.0f, 2.0f, -5.0f));
-    N = glm::transpose(glm::inverse(M));
-    actor.SetTransform(M, global::camera.GetView(), global::projection);
-    actor.SetNorm(N);
-    actor.Draw();
+    scene.DrawScene();  
    
     window.SwapBuffers();
   }
-  
+
+  global::camera = nullptr;
   return 0;
 }
 
@@ -140,7 +124,7 @@ void ProcessInput(GLFWwindow* window)
     velocity.y -= 1.0f;
 
   glm::vec3 speed = deltaTime * velocity;
-  global::camera.Move(speed);
+  global::camera->Move(speed);
 }
 
 void MouseLook(GLFWwindow* window, double x, double y)
@@ -158,7 +142,7 @@ void MouseLook(GLFWwindow* window, double x, double y)
   xOffset *= input::sensitivity;
   yOffset *= input::sensitivity;
   if(input::mouseFocused)
-    global::camera.Rotate(xOffset, yOffset);
+    global::camera->Rotate(xOffset, yOffset);
 }
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)

@@ -26,6 +26,7 @@ target_sources(leek3D
     src/light.cpp
     src/directional_light.cpp
     src/point_light.cpp
+    src/scene.cpp
 )
 
 target_link_libraries(leek3D glfw OpenGL::GL glm::glm assimp::assimp)

@@ -95,7 +95,7 @@ void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 amb
   ambient += dirLight.ambient;
 
   // DIFFUSE.
-  float diff = max(0.0f, dot(n, dirLight.direction));
+  float diff = max(0.0f, dot(n, -dirLight.direction));
   diffuse += diff * dirLight.diffuse;
 
   // SPECULAR.

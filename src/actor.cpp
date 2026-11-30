@@ -23,6 +23,11 @@ void Actor::AddMaterial(const char* path)
   material = Material(path);
 }
 
+void Actor::UseMaterial(Material mat)
+{
+  material = mat;
+}
+
 void Actor::AddDirLight(DirectionalLight dLight)
 {
   material.UseMaterial();
@@ -44,6 +49,11 @@ void Actor::AddPointLight(PointLight pLight)
   material.SetFloat("pLight.", pLight.Quadratic());
 }
 
+void Actor::SetPosition(glm::vec3 pos)
+{
+  position = pos;
+}
+
 void Actor::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P)
 {
   material.UseMaterial();
@@ -54,6 +64,7 @@ void Actor::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P)
 
 void Actor::SetNorm(glm::mat3 N)
 {
+  material.UseMaterial();
   material.SetMat3("norm", N);
 }
 
