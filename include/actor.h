@@ -1,6 +1,7 @@
 #ifndef ACTOR_H
 #define ACTOR_H
 
+#include <vector>
 #include <glm/glm.hpp>
 #include "model.h"
 #include "material.h"
@@ -11,6 +12,15 @@
   Rework system for sending lighting data to materials.
 */
 
+struct Transform
+{
+  glm::vec3 position = glm::vec3(0.0f);
+  glm::vec3 rotation = glm::vec3(0.0f);
+  glm::vec3 scale = glm::vec3(1.0f);
+
+  glm::mat4 model = glm::mat4(1.0f);
+};
+
 class DirectionalLight;
 class PointLight;
 
@@ -19,10 +29,15 @@ class Actor
   private:
   Model model;
   Material material;
+  Actor* parent{};
+  std::vector<Actor*> children{};
   
   public:
   const char* name{};
   glm::vec3 position{};
+  Transform transform{};
+  Actor* parent{};
+  std::vector<Actor*> children{};
 
   Actor();
   void AddModel(const char* path);
@@ -35,6 +50,12 @@ class Actor
   void AddPointLight(PointLight pLight);
   void SetCamPos(glm::vec3 camPos);
   void Draw();
+
+  // SCENE GRAPH.
+  void AddChild(Actor* child);
+  void SetParent(Actor* inParent);
+  glm::mat4 LocalModel();
+  void UpdateSceneGraph();
 };
 
 #endif

@@ -1,3 +1,4 @@
+#include <iostream>
 #include "actor.h"
 #include "mesh.h"
 #include "directional_light.h"
@@ -71,4 +72,33 @@ void Actor::SetNorm(glm::mat3 N)
 void Actor::SetCamPos(glm::vec3 camPos)
 {
   material.SetVec3("camPos", camPos);
+}
+
+void Actor::AddChild(Actor* child)
+{
+  if(!actor){
+    std::cerr << "Child invalid. Aborting operation." << '\n';
+    return;
+  }
+  
+  children.push_back(actor);
+  child->SetParent(this);
+}
+
+void Actor::SetParent(Actor* inParent)
+{
+  parent = inParent;
+}
+
+glm::mat4 LocalModel()
+{
+  const glm::mat4 tX = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+  const glm::mat4 tY = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+  const glm::mat4 tZ = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+  
+  const glm::mat4 R = tY * tX * tZ;
+  const glm::mat4 T = glm::translate(glm::mat4(1.0f), transform.position);
+  const glm::mat4 S = glm::scale(glm::mat4(1.0f), transform.scale);
+
+  return T * R * S;
 }

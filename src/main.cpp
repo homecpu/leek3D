@@ -6,10 +6,7 @@
 
 #include "window.h"
 #include "camera.h"
-#include "skybox.h"
 #include "actor.h"
-#include "directional_light.h"
-
 #include "scene.h"
 
 /*
@@ -68,8 +65,6 @@ int main()
 
   Actor actor{};
   Actor ground{};
-  Skybox skybox{};
-  DirectionalLight dLight{};
   Scene scene{};
   global::camera = scene.CamPtr();
 
