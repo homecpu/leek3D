@@ -76,6 +76,12 @@ void Actor::SetNorm(glm::mat3 N)
   material.SetMat3("norm", N);
 }
 
+void Actor::SetShadow(glm::mat4 ls)
+{
+  material.UseMaterial();
+  material.SetMat4("lightSpace", ls);
+}
+
 void Actor::SetCamPos(glm::vec3 camPos)
 {
   material.SetVec3("camPos", camPos);

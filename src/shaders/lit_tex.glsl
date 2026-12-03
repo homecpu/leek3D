@@ -83,24 +83,27 @@ void main()
 
   ambient = ambient * base;
   diffuse = diffuse * base;
-  specular = specular * specMap;
+  specular = specular * specMap.r;
 
   vec3 color = ambient + diffuse + specular;
-  fragColor = vec4(color, 1.0f);
+  color = clamp(color, vec3(0.0f), vec3(1.0f));
+  fragColor = vec4(color, 1.0);
 }
 
 void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular)
 {
+  vec3 lightDir = normalize(-dirLight.direction);
+    
   // AMBIENT.
   ambient += dirLight.ambient;
 
   // DIFFUSE.
-  float diff = max(0.0f, dot(n, -dirLight.direction));
+  float diff = max(0.0f, dot(n, lightDir));
   diffuse += diff * dirLight.diffuse;
 
   // SPECULAR.
-  vec3 r = reflect(dirLight.direction, n);
-  float spec = pow(max(0.0f, dot(viewDir, r)), 32);
+  vec3 r = reflect(-lightDir, n);
+  float spec = pow(max(0.0f, dot(viewDir, r)), 64);
   specular += spec * dirLight.specular;
 }
 

@@ -44,6 +44,7 @@ class Actor
   void SetPosition(glm::vec3 pos);
   void SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P);
   void SetNorm(glm::mat3 N);
+  void SetShadow(glm::mat4 ls);
   void AddDirLight(DirectionalLight dLight);
   void AddPointLight(PointLight pLight);
   void SetCamPos(glm::vec3 camPos);

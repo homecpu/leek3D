@@ -12,6 +12,8 @@ Scene::Scene()
 
 void Scene::Initialize()
 {
+  shadowMat = Material("../src/shaders/simple_depth.glsl");
+  shadowMat.UseMaterial();
   glGenFramebuffers(1, &depthFBO);
   glGenTextures(1, &depthTex);
   glBindTexture(GL_TEXTURE_2D, depthTex);
@@ -26,7 +28,6 @@ void Scene::Initialize()
   glDrawBuffer(GL_NONE);  // Disable writing to color buffer.
   glReadBuffer(GL_NONE);
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
-  shadowMat = Material("../src/shaders/simple_depth.glsl");
 }
 
 Camera* Scene::CamPtr()
@@ -70,14 +71,13 @@ void Scene::DrawScene()
   glm::mat4 projection = glm::mat4(1.0f);
   glm::mat3 norm = glm::mat3(1.0f);
 
-  view = glm::lookAt(dLight.Position(), dLight.Direction(), glm::vec3(0.0f, 1.0f, 0.0f));
-  projection = glm::ortho(-10.0f, 10.0f, -10-.0f, 10.0f, 1.0f, 7.5f);
+  view = glm::lookAt(dLight.Position() * 5.0f, dLight.Direction(), glm::vec3(0.0f, 1.0f, 0.0f));
+  projection = glm::ortho(-10.0f, 10.0f, -10-.0f, 10.0f, 0.01f, 7.5f);
   glm::mat4 lightSpace = projection * view;
   shadowMat.UseMaterial();
   shadowMat.SetMat4("lightSpace", lightSpace);
 
   for(Actor actor : actors){
-    actor.SetCamPos(camera.Position());
     model = glm::translate(glm::mat4(1.0f), actor.position);
     norm = glm::transpose(glm::inverse(model));
     actor.SetTransform(model, view, projection);
@@ -85,9 +85,10 @@ void Scene::DrawScene()
     actor.DrawOverwrite(shadowMat);
   }
 
+  glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
   // Render scene.
   glViewport(0, 0, viewportWidth, viewportHeight);
-  glBindFramebuffer(GL_FRAMEBUFFER, 0);
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
   model = glm::mat4(1.0f);
@@ -96,7 +97,7 @@ void Scene::DrawScene()
   norm = glm::mat3(1.0f);
 
   view = camera.GetView();
-  projection = glm::perspective(glm::radians(60.0f), 1600.0f / 900.0f, 0.1f, 100.0f);
+  projection = glm::perspective(glm::radians(60.0f), (float)viewportWidth / (float)viewportHeight, 0.1f, 100.0f);
   skybox.SetTransform(view, projection);
   skybox.Draw();
 
@@ -106,6 +107,7 @@ void Scene::DrawScene()
     norm = glm::transpose(glm::inverse(model));
     actor.SetTransform(model, view, projection);
     actor.SetNorm(norm);
+    actor.SetShadow(lightSpace);
     actor.Draw();
   }
 }

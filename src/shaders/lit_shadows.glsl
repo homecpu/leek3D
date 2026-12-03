@@ -54,6 +54,7 @@ struct PointLight
   float quadratic;
 };
 
+uniform sampler2D shadowMap;
 uniform Material material;
 uniform DirectionalLight dLight;
 // uniform PointLight pLight;
@@ -67,6 +68,7 @@ out vec4 fragColor;
 
 void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular);
 void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular);
+float Shadow(vec4 fragPos);
 
 void main()
 {
@@ -88,23 +90,28 @@ void main()
 
   ambient = ambient * base;
   diffuse = diffuse * base;
-  specular = specular * specMap;
+  specular = specular * specMap.r;
 
-  vec3 color = ambient + diffuse + specular;
+  // SHADOW.
+  float shadow = Shadow(fragPosLS);
+
+  vec3 color = (ambient + (1 - shadow)) * (diffuse + specular);
+  color = clamp(color, vec3(0.0f), vec3(1.0f));
   fragColor = vec4(color, 1.0f);
 }
 
 void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular)
 {
+  vec3 lightDir = normalize(-dirLight.direction);
   // AMBIENT.
   ambient += dirLight.ambient;
 
   // DIFFUSE.
-  float diff = max(0.0f, dot(n, -dirLight.direction));
+  float diff = max(0.0f, dot(n, lightDir));
   diffuse += diff * dirLight.diffuse;
 
   // SPECULAR.
-  vec3 r = reflect(dirLight.direction, n);
+  vec3 r = reflect(-lightDir, n);
   float spec = pow(max(0.0f, dot(viewDir, r)), 64);
   specular += spec * dirLight.specular;
 }
@@ -131,5 +138,15 @@ void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, 
 
 float Shadow(vec4 fragPos)
 {
-  
+  // Perspective division since value was not passed via gl_Position.
+  vec3 projCoords = fragPos.xyz / fragPos.w;
+  projCoords = (projCoords * 0.5f) + 0.5f; // range [0, 1];
+
+  float closestDepth = texture(shadowMap, projCoords.xy).r;
+  float currentDepth = projCoords.z;
+
+  if(currentDepth > closestDepth)
+    return 1.0f;
+  else
+    return 0.0f;
 }
