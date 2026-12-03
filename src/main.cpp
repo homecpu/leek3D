@@ -28,6 +28,7 @@ void MouseLook(GLFWwindow* window, double x, double y);
 
 namespace global
 {
+  Scene* scene{};
   Camera* camera{};
   float aspect = 1600.0f / 900.0f;
   glm::mat4 projection{};
@@ -57,6 +58,7 @@ int main()
   glfwSetKeyCallback(window.WindowPtr(), Keyboard);
   glfwSetFramebufferSizeCallback(window.WindowPtr(), FramebufferResize);
   glfwSetCursorPosCallback(window.WindowPtr(), MouseLook);
+  glfwSetInputMode(window.WindowPtr(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
   // Initialize OpenGL viewport.
   int width, height;
@@ -66,6 +68,7 @@ int main()
   Actor actor{};
   Actor ground{};
   Scene scene{};
+  global::scene = &scene;
   global::camera = scene.CamPtr();
 
   actor.AddMaterial("../src/shaders/lit_tex.glsl");
@@ -150,4 +153,5 @@ void FramebufferResize(GLFWwindow* window, int width, int height)
 {
   glViewport(0, 0, width, height);
   global::aspect = (float)width / (float)height;
+  global::scene->SetViewport(width, height);
 }

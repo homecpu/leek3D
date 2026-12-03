@@ -17,6 +17,8 @@ class Scene
   protected:
   const unsigned int SHADOW_W = 1024;
   const unsigned int SHADOW_H = 1024;
+  unsigned int viewportWidth = 1600;
+  unsigned int viewportHeight = 900;
   
   Camera camera;
   Skybox skybox;
@@ -35,6 +37,7 @@ class Scene
   void AddActor(Actor actor);
   void AddLight(Light light);
   void AddDirLight(DirectionalLight dirLight);
+  void SetViewport(unsigned int width, unsigned int height);
   void DrawScene();
 };
 

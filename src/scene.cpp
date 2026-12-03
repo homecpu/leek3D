@@ -52,6 +52,12 @@ void Scene::AddDirLight(DirectionalLight dirLight)
     actor.AddDirLight(dLight);
 }
 
+void Scene::SetViewport(unsigned int width, unsigned int height)
+{
+  viewportWidth = width;
+  viewportHeight = height;
+}
+
 void Scene::DrawScene()
 {  
   // Render shadows.
@@ -80,7 +86,7 @@ void Scene::DrawScene()
   }
 
   // Render scene.
-  glViewport(0, 0, 1600, 900);
+  glViewport(0, 0, viewportWidth, viewportHeight);
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
