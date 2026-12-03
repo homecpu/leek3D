@@ -8,6 +8,11 @@ Light::Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
 : position(pos), ambient(amb), diffuse(diff), specular(spec)
 {}
 
+glm::vec3 Light::Position()
+{
+  return position;
+}
+
 glm::vec3 Light::Ambient()
 {
   return ambient;

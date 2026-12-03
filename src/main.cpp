@@ -11,7 +11,7 @@
 
 /*
   TODO:
-  PLANAR Shadows.
+  Shadows maps.
   Scene graph.
   AABB collision detection.
   Particle System.

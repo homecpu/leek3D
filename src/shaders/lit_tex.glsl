@@ -100,7 +100,7 @@ void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 amb
 
   // SPECULAR.
   vec3 r = reflect(dirLight.direction, n);
-  float spec = pow(max(0.0f, dot(viewDir, r)), 64);
+  float spec = pow(max(0.0f, dot(viewDir, r)), 32);
   specular += spec * dirLight.specular;
 }
 
@@ -120,6 +120,6 @@ void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, 
 
   // SPECULAR.
   vec3 r = reflect(-lightDir, n);
-  float spec = pow(max(0.0f, dot(viewDir, r)), 64);
+  float spec = pow(max(0.0f, dot(viewDir, r)), 32);
   specular += spec * attenuation * pLight.specular;
 }

@@ -1,4 +1,6 @@
 #include <iostream>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include "actor.h"
 #include "mesh.h"
 #include "directional_light.h"
@@ -12,6 +14,11 @@ Actor::Actor()
 void Actor::Draw()
 {
   model.Draw(material);
+}
+
+void Actor::DrawOverwrite(Material mat)
+{
+  model.Draw(mat);
 }
 
 void Actor::AddModel(const char* path)
@@ -76,12 +83,12 @@ void Actor::SetCamPos(glm::vec3 camPos)
 
 void Actor::AddChild(Actor* child)
 {
-  if(!actor){
+  if(!child){
     std::cerr << "Child invalid. Aborting operation." << '\n';
     return;
   }
   
-  children.push_back(actor);
+  children.push_back(child);
   child->SetParent(this);
 }
 
@@ -90,7 +97,7 @@ void Actor::SetParent(Actor* inParent)
   parent = inParent;
 }
 
-glm::mat4 LocalModel()
+glm::mat4 Actor::LocalModel()
 {
   const glm::mat4 tX = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
   const glm::mat4 tY = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));

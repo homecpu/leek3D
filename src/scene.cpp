@@ -7,12 +7,26 @@
 
 Scene::Scene()
 {
-  // Initialize();
+  Initialize();
 }
 
 void Scene::Initialize()
 {
+  glGenFramebuffers(1, &depthFBO);
+  glGenTextures(1, &depthTex);
+  glBindTexture(GL_TEXTURE_2D, depthTex);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT, SHADOW_W, SHADOW_H, 0, GL_DEPTH_COMPONENT, GL_FLOAT, NULL);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
+  glBindFramebuffer(GL_FRAMEBUFFER, depthFBO);
+  glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthTex, 0);
+  glDrawBuffer(GL_NONE);  // Disable writing to color buffer.
+  glReadBuffer(GL_NONE);
+  glBindFramebuffer(GL_FRAMEBUFFER, 0);
+  shadowMat = Material("../src/shaders/simple_depth.glsl");
 }
 
 Camera* Scene::CamPtr()
@@ -39,13 +53,41 @@ void Scene::AddDirLight(DirectionalLight dirLight)
 }
 
 void Scene::DrawScene()
-{
-  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+{  
+  // Render shadows.
+  glViewport(0, 0, SHADOW_W, SHADOW_H);
+  glBindFramebuffer(GL_FRAMEBUFFER, depthFBO);
+  glClear(GL_DEPTH_BUFFER_BIT);
   
   glm::mat4 model = glm::mat4(1.0f);
   glm::mat4 view = glm::mat4(1.0f);
   glm::mat4 projection = glm::mat4(1.0f);
   glm::mat3 norm = glm::mat3(1.0f);
+
+  view = glm::lookAt(dLight.Position(), dLight.Direction(), glm::vec3(0.0f, 1.0f, 0.0f));
+  projection = glm::ortho(-10.0f, 10.0f, -10-.0f, 10.0f, 1.0f, 7.5f);
+  glm::mat4 lightSpace = projection * view;
+  shadowMat.UseMaterial();
+  shadowMat.SetMat4("lightSpace", lightSpace);
+
+  for(Actor actor : actors){
+    actor.SetCamPos(camera.Position());
+    model = glm::translate(glm::mat4(1.0f), actor.position);
+    norm = glm::transpose(glm::inverse(model));
+    actor.SetTransform(model, view, projection);
+    actor.SetNorm(norm);
+    actor.DrawOverwrite(shadowMat);
+  }
+
+  // Render scene.
+  glViewport(0, 0, 1600, 900);
+  glBindFramebuffer(GL_FRAMEBUFFER, 0);
+  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+  model = glm::mat4(1.0f);
+  view = glm::mat4(1.0f);
+  projection = glm::mat4(1.0f);
+  norm = glm::mat3(1.0f);
 
   view = camera.GetView();
   projection = glm::perspective(glm::radians(60.0f), 1600.0f / 900.0f, 0.1f, 100.0f);

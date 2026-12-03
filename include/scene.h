@@ -15,11 +15,18 @@ class Model;
 class Scene
 {
   protected:
+  const unsigned int SHADOW_W = 1024;
+  const unsigned int SHADOW_H = 1024;
+  
   Camera camera;
   Skybox skybox;
   DirectionalLight dLight;
+  Material shadowMat;
   std::vector<Actor> actors{};
   std::vector<Light> lights{};
+  unsigned int depthFBO{};
+  unsigned int depthTex{};
+
   void Initialize();
 
   public:

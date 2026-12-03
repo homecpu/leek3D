@@ -29,8 +29,6 @@ class Actor
   private:
   Model model;
   Material material;
-  Actor* parent{};
-  std::vector<Actor*> children{};
   
   public:
   const char* name{};
@@ -50,6 +48,7 @@ class Actor
   void AddPointLight(PointLight pLight);
   void SetCamPos(glm::vec3 camPos);
   void Draw();
+  void DrawOverwrite(Material mat);
 
   // SCENE GRAPH.
   void AddChild(Actor* child);

@@ -14,6 +14,7 @@ class Light
   public:
   Light();
   Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec);
+  glm::vec3 Position();
   glm::vec3 Ambient();
   glm::vec3 Diffuse();
   glm::vec3 Specular();
