@@ -84,6 +84,7 @@ void Actor::SetShadow(glm::mat4 ls)
 
 void Actor::SetCamPos(glm::vec3 camPos)
 {
+  material.UseMaterial();
   material.SetVec3("camPos", camPos);
 }
 
