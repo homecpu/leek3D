@@ -1,7 +1,7 @@
 #include "directional_light.h"
 
 DirectionalLight::DirectionalLight()
-: Light(), direction(1.0f, -0.45f, -1.0f)
+: Light(), direction(1.0f, -0.60f, -1.0f)
 {
   
 }

@@ -73,7 +73,7 @@ int main()
 
   actor.AddMaterial("../src/shaders/lit_tex.glsl");
   ground.AddModel("../res/models/ground/ground.obj");
-  ground.AddMaterial("../src/shaders/lit_tex.glsl");
+  ground.AddMaterial("../src/shaders/lit_shadows.glsl");
   actor.SetPosition(glm::vec3(3.0f, 1.0f, 0.0f));
   scene.AddActor(actor);
   actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));

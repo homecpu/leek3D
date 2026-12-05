@@ -25,6 +25,7 @@ class Model
   Model();
   Model(std::string path);
   void Draw(Material &material);
+  void AddShadowMap(unsigned int tex);
 };
 
 #endif

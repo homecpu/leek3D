@@ -11,6 +11,13 @@ namespace Meshes
     length: number of vertices.
     size: size of vertex data in memory.
   */
+
+  namespace ScreenQuad
+  {
+    inline constexpr float vertices[] = {
+      
+    };
+  }
   
   namespace PlainTri
   {

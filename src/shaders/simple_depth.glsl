@@ -15,7 +15,10 @@ void main()
 --FRAGMENT--
 #version 460
 
+out vec4 color;
+
 void main()
 {
   // Buffers disabled. No need for fragment shader.
+  color = vec4(1.0f);
 }

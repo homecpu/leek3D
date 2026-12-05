@@ -67,6 +67,16 @@ void Mesh::Initialize()
   glBindVertexArray(0);
 }
 
+void Mesh::AddShadowMap(unsigned int id)
+{
+  Texture tex{};
+  tex.id = id;
+  tex.type = "shadow";
+  tex.path = "";
+
+  textures.push_back(tex);
+}
+
 void Mesh::DrawMesh(Material &material)
 {
   unsigned int nDiff = 1;

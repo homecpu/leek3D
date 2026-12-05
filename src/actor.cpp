@@ -16,7 +16,7 @@ void Actor::Draw()
   model.Draw(material);
 }
 
-void Actor::DrawOverwrite(Material mat)
+void Actor::Draw(Material mat)
 {
   model.Draw(mat);
 }
@@ -70,16 +70,36 @@ void Actor::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P)
   material.SetMat4("projection", P);
 }
 
+
+void Actor::SetTransform(Material* mat, glm::mat4 M, glm::mat4 V, glm::mat4 P)
+{
+  mat->UseMaterial();
+  mat->SetMat4("model", M);
+  mat->SetMat4("view", V);
+  mat->SetMat4("projection", P);
+}
+
 void Actor::SetNorm(glm::mat3 N)
 {
   material.UseMaterial();
   material.SetMat3("norm", N);
 }
 
+void Actor::SetNorm(Material* mat, glm::mat3 N)
+{
+  mat->UseMaterial();
+  mat->SetMat3("norm", N);
+}
+
 void Actor::SetShadow(glm::mat4 ls)
 {
   material.UseMaterial();
   material.SetMat4("lightSpace", ls);
+}
+
+void Actor::SetShadowTex(unsigned int tex)
+{
+  model.AddShadowMap(tex);
 }
 
 void Actor::SetCamPos(glm::vec3 camPos)

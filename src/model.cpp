@@ -19,6 +19,15 @@ Model::Model(std::string path)
   LoadModel(path);
 }
 
+void Model::AddShadowMap(unsigned int tex)
+{
+  // for(Mesh mesh : meshes)
+  //   mesh.AddShadowMap(tex);
+
+  for(int i = 0; i < meshes.size(); i++)
+    meshes[i].AddShadowMap(tex);
+}
+
 void Model::Draw(Material &material)
 {
   for(int i = 0; i < meshes.size(); i++)
@@ -103,7 +112,7 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
     textures.insert(textures.end(), diffMaps.begin(), diffMaps.end());
     textures.insert(textures.end(), specMaps.begin(), specMaps.end());
   }
- 
+
   return Mesh(vertices, indices, textures);
 }
 

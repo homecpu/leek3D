@@ -33,6 +33,7 @@ struct Material
 {        
   sampler2D diffuse1;
   sampler2D specular1;
+  sampler2D shadow;
 };
 
 struct DirectionalLight
@@ -54,7 +55,7 @@ struct PointLight
   float quadratic;
 };
 
-uniform sampler2D shadowMap;
+// uniform sampler2D shadowMap;
 uniform Material material;
 uniform DirectionalLight dLight;
 // uniform PointLight pLight;
@@ -68,7 +69,7 @@ out vec4 fragColor;
 
 void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular);
 void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular);
-float Shadow(vec4 fragPos);
+float Shadow(vec4 fragPos, vec3 n, vec3 lightDir);
 
 void main()
 {
@@ -93,11 +94,13 @@ void main()
   specular = specular * specMap.r;
 
   // SHADOW.
-  float shadow = Shadow(fragPosLS);
+  vec3 lightDir = normalize(-dLight.direction);
+  float shadow = Shadow(fragPosLS, n, lightDir);
 
   vec3 color = (ambient + (1 - shadow)) * (diffuse + specular);
   color = clamp(color, vec3(0.0f), vec3(1.0f));
   fragColor = vec4(color, 1.0f);
+  // fragColor = vec4(shadow);
 }
 
 void DirLighting(DirectionalLight dirLight, vec3 n, vec3 viewDir, inout vec3 ambient, inout vec3 diffuse, inout vec3 specular)
@@ -136,16 +139,18 @@ void PointLighting(PointLight pLight, vec3 n, vec3 viewDir, inout vec3 ambient, 
   specular += spec * attenuation * pLight.specular;
 }
 
-float Shadow(vec4 fragPos)
+float Shadow(vec4 fragPos, vec3 n, vec3 lightDir)
 {
   // Perspective division since value was not passed via gl_Position.
   vec3 projCoords = fragPos.xyz / fragPos.w;
   projCoords = (projCoords * 0.5f) + 0.5f; // range [0, 1];
 
-  float closestDepth = texture(shadowMap, projCoords.xy).r;
+  // float closestDepth = texture(shadowMap, projCoords.xy).r;
+  float closestDepth = texture(material.shadow, projCoords.xy).r;
   float currentDepth = projCoords.z;
+  float bias = max(0.005f, 0.05f * (1.0f - dot(n, lightDir)));
 
-  if(currentDepth > closestDepth)
+  if(currentDepth - bias > closestDepth)
     return 1.0f;
   else
     return 0.0f;
