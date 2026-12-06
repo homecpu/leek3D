@@ -11,14 +11,13 @@
 
 /*
   TODO:
-  Shadows maps.
-  Scene graph.
   AABB collision detection.
   Particle System.
 
   Move texture loading from model to material class.
   Remove model requirement from actor.
   Make lights inherit from actor.
+  Rework shadow system.
 */
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -74,11 +73,13 @@ int main()
   actor.AddMaterial("../src/shaders/lit_tex.glsl");
   ground.AddModel("../res/models/ground/ground.obj");
   ground.AddMaterial("../src/shaders/lit_shadows.glsl");
+  ground.AddChild(&actor);
   actor.SetPosition(glm::vec3(3.0f, 1.0f, 0.0f));
   scene.AddActor(actor);
   actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
   scene.AddActor(actor);
-  ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
+  ground.SetPosition(glm::vec3(0.0f, -10.0f, 0.0f));
+  // ground.Rotate(glm::vec3(0.0f, 45.0f, 0.0f));
   scene.AddActor(ground);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);

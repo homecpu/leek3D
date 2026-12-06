@@ -84,7 +84,8 @@ void Scene::DrawScene()
   
   shadowMat.UseMaterial();
   for(Actor actor : actors){
-    model = glm::translate(glm::mat4(1.0f), actor.position);
+    actor.UpdateSceneGraph();
+    model = actor.transform.model;
     norm = glm::transpose(glm::inverse(model));
     actor.SetTransform(&shadowMat, model, view, projection);
     actor.SetNorm(&shadowMat, norm);
@@ -109,7 +110,8 @@ void Scene::DrawScene()
 
   for(Actor actor : actors){
     actor.SetCamPos(camera.Position());
-    model = glm::translate(glm::mat4(1.0f), actor.position);
+    actor.UpdateSceneGraph();
+    model = actor.transform.model;
     norm = glm::transpose(glm::inverse(model));
     actor.SetTransform(model, view, projection);
     actor.SetNorm(norm);

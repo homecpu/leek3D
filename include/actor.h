@@ -41,7 +41,6 @@ class Actor
   void AddModel(const char* path);
   void AddMaterial(const char* path);
   void UseMaterial(Material mat);
-  void SetPosition(glm::vec3 pos);
   void SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P);
   void SetTransform(Material* mat, glm::mat4 M, glm::mat4 V, glm::mat4 P);
   void SetNorm(glm::mat3 N);
@@ -59,6 +58,10 @@ class Actor
   void SetParent(Actor* inParent);
   glm::mat4 LocalModel();
   void UpdateSceneGraph();
+  
+  void SetPosition(glm::vec3 pos);
+  void Rotate(glm::vec3 rot);
+  void Scale(glm::vec3 scale);
 };
 
 #endif

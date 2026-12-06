@@ -6,6 +6,8 @@
 #include "directional_light.h"
 #include "point_light.h"
 
+#include <iostream>
+
 Actor::Actor()
 {
 
@@ -57,11 +59,6 @@ void Actor::AddPointLight(PointLight pLight)
   material.SetFloat("pLight.", pLight.Quadratic());
 }
 
-void Actor::SetPosition(glm::vec3 pos)
-{
-  position = pos;
-}
-
 void Actor::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P)
 {
   material.UseMaterial();
@@ -69,7 +66,6 @@ void Actor::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P)
   material.SetMat4("view", V);
   material.SetMat4("projection", P);
 }
-
 
 void Actor::SetTransform(Material* mat, glm::mat4 M, glm::mat4 V, glm::mat4 P)
 {
@@ -135,4 +131,33 @@ glm::mat4 Actor::LocalModel()
   const glm::mat4 S = glm::scale(glm::mat4(1.0f), transform.scale);
 
   return T * R * S;
+}
+
+void Actor::UpdateSceneGraph()
+{
+  if(parent)
+    transform.model = parent->transform.model * LocalModel();
+  else 
+    transform.model = LocalModel();
+
+  for(Actor* child : children)
+    child->UpdateSceneGraph();
+}
+
+void Actor::SetPosition(glm::vec3 pos)
+{
+  transform.position = pos;
+  transform.model = LocalModel();
+}
+
+void Actor::Rotate(glm::vec3 rot)
+{
+  transform.rotation = rot;
+  transform.model = LocalModel();
+}
+
+void Actor::Scale(glm::vec3 scale)
+{
+  transform.scale = scale;
+  transform.model = LocalModel();
 }
