@@ -23,7 +23,13 @@ void ColliderPlane::Initialize()
   // min and max should probably be represented in world coords.
   // and should check for their validity.
 
-  glm::vec3 v1 - glm::normalize(minPoint - center);
-  glm::vec3 v2 = glm::normalize(maxPoint - center);
-  normal = glm::dot(v1, v2);
+  // glm::vec3 v1 = glm::normalize(minPoint - center);
+  // glm::vec3 v2 = glm::normalize(maxPoint - center);
+  // normal = glm::vec3(glm::dot(v1, v2));
+  normal = glm::vec3(0.0f, 1.0f, 0.0f);
+}
+
+glm::vec3 ColliderPlane::Normal()
+{
+  return normal;
 }

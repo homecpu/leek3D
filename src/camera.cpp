@@ -45,6 +45,7 @@ void Camera::Move(glm::vec3 direction)
   right = normalize(cross(globalUp, forward));
   glm::vec3 dir = direction.z*forward + direction.x*right + direction.y*up;
   position += dir * speed;
+  collider.center = position;
 }
 
 void Camera::Rotate(float x, float y)
@@ -96,4 +97,19 @@ void Camera::SetAspect(float inAspect)
 glm::vec3 Camera::Position()
 {
   return position;
+}
+
+ColliderSphere* Camera::GetCollider()
+{
+  return &collider;
+}
+
+void Camera::SetCollider(ColliderSphere cs)
+{
+  collider = cs;
+}
+
+void Camera::UpdatePhysics()
+{
+  position = collider.center;
 }

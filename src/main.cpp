@@ -9,6 +9,8 @@
 #include "actor.h"
 #include "scene.h"
 
+#include "collider_plane.h"
+
 /*
   TODO:
   AABB collision detection.
@@ -70,6 +72,8 @@ int main()
   global::scene = &scene;
   global::camera = scene.CamPtr();
 
+  ColliderPlane collider{};
+
   actor.AddMaterial("../src/shaders/lit_tex.glsl");
   ground.AddModel("../res/models/ground/ground.obj");
   ground.AddMaterial("../src/shaders/lit_shadows.glsl");
@@ -79,7 +83,7 @@ int main()
   actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
   scene.AddActor(actor);
   ground.SetPosition(glm::vec3(0.0f, -10.0f, 0.0f));
-  // ground.Rotate(glm::vec3(0.0f, 45.0f, 0.0f));
+  ground.collider = &collider;
   scene.AddActor(ground);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
@@ -90,7 +94,8 @@ int main()
   {
     window.PollEvents();
     ProcessInput(window.WindowPtr());
-
+    
+    scene.ProcessPhysics();
     scene.DrawScene();  
    
     window.SwapBuffers();

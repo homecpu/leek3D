@@ -23,6 +23,7 @@ struct Transform
 
 class DirectionalLight;
 class PointLight;
+class Collider;
 
 class Actor
 {
@@ -36,6 +37,7 @@ class Actor
   Transform transform{};
   Actor* parent{};
   std::vector<Actor*> children{};
+  Collider* collider{};
 
   Actor();
   void AddModel(const char* path);
@@ -62,6 +64,8 @@ class Actor
   void SetPosition(glm::vec3 pos);
   void Rotate(glm::vec3 rot);
   void Scale(glm::vec3 scale);
+
+  void UpdateCollider();
 };
 
 #endif

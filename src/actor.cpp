@@ -5,6 +5,7 @@
 #include "mesh.h"
 #include "directional_light.h"
 #include "point_light.h"
+#include "collider.h"
 
 #include <iostream>
 
@@ -160,4 +161,10 @@ void Actor::Scale(glm::vec3 scale)
 {
   transform.scale = scale;
   transform.model = LocalModel();
+}
+
+void Actor::UpdateCollider()
+{
+  if(!collider) return;
+  collider->center = transform.position;
 }

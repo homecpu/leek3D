@@ -1,9 +1,15 @@
+#include <iostream>
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/string_cast.hpp>
 #include "scene.h"
 #include "point_light.h"
 #include "directional_light.h"
+
+#include "collider_plane.h"
+#include "collider_sphere.h"
 
 Scene::Scene()
 {
@@ -30,6 +36,28 @@ void Scene::Initialize()
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
+void Scene::ProcessPhysics()
+{
+  for(int i = 0; i < actors.size(); i++){
+    if(!actors[i].collider){
+      continue;
+    }
+    actors[i].UpdateCollider();
+    if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(actors[i].collider)){
+      physics.TestSphereSphere(*camera.GetCollider(), *cs);
+    }
+    else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(actors[i].collider)){
+      physics.TestSpherePlane(*camera.GetCollider(), *cp);
+      std::cout << glm::to_string(cp->Normal()) << '\n';
+    }
+    else{
+      std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
+    }
+  }
+
+  camera.UpdatePhysics();
+}
+
 Camera* Scene::CamPtr()
 {
   return &camera;
@@ -40,6 +68,7 @@ void Scene::AddActor(Actor actor)
   actor.AddDirLight(dLight);
   actor.SetShadowTex(depthTex);
   actors.push_back(actor);
+  std::cout << actors.size() << '\n';
 }
 
 void Scene::AddLight(Light light)

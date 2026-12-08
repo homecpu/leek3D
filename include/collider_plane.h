@@ -1,5 +1,7 @@
-#ifndef
-#define
+#ifndef COLLIDER_PLANE_H 
+#define COLLIDER_PLANE_H
+
+#include "collider.h"
 
 class ColliderPlane : public Collider
 {
@@ -10,7 +12,7 @@ class ColliderPlane : public Collider
 
   public:
   ColliderPlane();
-  ColliderPlane(glm::vec inCenter);
+  ColliderPlane(glm::vec3 inCenter);
   ColliderPlane(glm::vec3 inCenter, glm::vec3 min, glm::vec3 max);
 
   void Initialize();

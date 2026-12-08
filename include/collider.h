@@ -6,12 +6,15 @@
 class Collider
 {
   protected:
-  glm::vec3 center{};
+  // glm::vec3 center{};
 
   public:
+  glm::vec3 center{};
+
   Collider();
   Collider(glm::vec3 inCenter);
   glm::vec3 Center();
+  virtual ~Collider() = default;
 };
 
 #endif

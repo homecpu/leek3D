@@ -7,6 +7,7 @@
 #include "actor.h"
 #include "material.h"
 #include "skybox.h"
+#include "physics_engine.h"
 
 #include "directional_light.h"
 
@@ -20,6 +21,7 @@ class Scene
   unsigned int viewportWidth = 1600;
   unsigned int viewportHeight = 900;
   
+  PhysicsEngine physics;
   Camera camera;
   Skybox skybox;
   DirectionalLight dLight;
@@ -38,6 +40,7 @@ class Scene
   void AddLight(Light light);
   void AddDirLight(DirectionalLight dirLight);
   void SetViewport(unsigned int width, unsigned int height);
+  void ProcessPhysics();
   void DrawScene();
 };
 

@@ -14,8 +14,8 @@ class PhysicsEngine
 
   public:
   PhysicsEngine();
-  bool TestSpherePlane(ColliderSphere sphere, ColliderPlane plane);
-  bool TestSphereSphere(ColliderSphere sphere1, ColliderSphere sphere2);
+  void TestSpherePlane(ColliderSphere& sphere, ColliderPlane& plane);
+  void TestSphereSphere(ColliderSphere& sphere1, ColliderSphere& sphere2);
 };
 
 #endif

@@ -27,6 +27,11 @@ target_sources(leek3D
     src/directional_light.cpp
     src/point_light.cpp
     src/scene.cpp
+
+    src/collider.cpp
+    src/collider_plane.cpp
+    src/collider_sphere.cpp
+    src/physics_engine.cpp
 )
 
 target_link_libraries(leek3D glfw OpenGL::GL glm::glm assimp::assimp)

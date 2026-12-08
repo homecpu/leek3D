@@ -2,15 +2,20 @@
 #define CAMERA_H
 
 #include <glm/glm.hpp>
+#include "collider_sphere.h"
 
 /*
   Contains data for calculating the
   view and projection matrices.
 */
 
+class ColliderSphere;
+
 class Camera
 {
   private:
+  ColliderSphere collider{};
+    
   glm::vec3 position{};
   glm::vec3 up{};
   glm::vec3 right{};
@@ -40,6 +45,10 @@ class Camera
   float GetAspect();
   void SetAspect(float inAspect);
   glm::vec3 Position();
+
+  ColliderSphere* GetCollider();
+  void SetCollider(ColliderSphere cs);
+  void UpdatePhysics();
 };
 
 #endif

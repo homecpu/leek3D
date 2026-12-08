@@ -1,6 +1,8 @@
 #ifndef COLLIDER_SPHERE_H
 #define COLLIDER_SPHERE_H
 
+#include "collider.h"
+
 class ColliderSphere : public Collider
 {
   private:
