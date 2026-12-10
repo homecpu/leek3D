@@ -34,6 +34,19 @@ void Scene::Initialize()
   glDrawBuffer(GL_NONE);  // Disable writing to color buffer.
   glReadBuffer(GL_NONE);
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+  float angle = 0.0f;
+  for(int i = 0; i < 5; i++){
+    Actor child;
+    float x = radius * glm::cos(angle);
+    float z = radius * glm::sin(angle);
+    child.SetPosition(x, 0.0f, z);
+    children.push_back(child);
+    angle += 72.0f;
+  }
+
+  for(int i = 0; i < children.size(); i++)
+    parent.AddChild(&children[i]);
 }
 
 void Scene::ProcessPhysics()
@@ -119,6 +132,19 @@ void Scene::DrawScene()
     actor.SetTransform(&shadowMat, model, view, projection);
     actor.SetNorm(&shadowMat, norm);
     actor.Draw(shadowMat);
+  }
+
+  parent.UpdateSceneGraph();
+  model = parent.transform.model;
+  norm = glm::transpose(glm::inverse(model));
+  parent.SetTransform(&shadowMat, model, view, projection);
+  parent.SetNorm(norm);
+  parent.Draw(shadowMat);
+
+  for(Actor child : children){
+    child.UpdateSceneGraph();
+    model = child.transform.model;
+    norm = glm::transpose(glm::inverse(model));
   }
 
   glBindFramebuffer(GL_FRAMEBUFFER, 0);

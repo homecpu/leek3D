@@ -10,6 +10,7 @@
 #include "scene.h"
 
 #include "collider_plane.h"
+#include <vector>
 
 /*
   TODO:
@@ -85,6 +86,29 @@ int main()
   ground.SetPosition(glm::vec3(0.0f, -10.0f, 0.0f));
   ground.collider = &collider;
   scene.AddActor(ground);
+
+  // Set up scene graph demo.
+  // Actor parent;
+  // parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
+
+  // float radius = 4.0f;
+  // float angle = 0.0f;
+  
+  // std::vector<Actor> children;
+  // for(int i = 0; i < 5; i++){
+  //   Actor child;
+  //   float x = radius * glm::cos(angle);
+  //   float z = radius * glm::sin(angle);
+  //   glm::vec3 position = glm::vec3(x, 0.0f, z);
+  //   children.push_back(child);
+  //   angle += 72.0f;
+  // }
+
+  // for(Actor actor : children)
+  //   parent.AddChild(&actor);
+
+  // scene.AddActor(parent);
+  
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
