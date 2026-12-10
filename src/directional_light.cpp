@@ -16,3 +16,8 @@ glm::vec3 DirectionalLight::Direction()
 {
   return direction;
 }
+
+void DirectionalLight::SetDirection(glm::vec3 dir)
+{
+  direction = dir;
+}

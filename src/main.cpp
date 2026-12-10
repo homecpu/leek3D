@@ -75,12 +75,12 @@ int main()
 
   ColliderPlane collider{};
 
+  actor.AddModel("../res/models/gauntlet/gauntlet.obj");
   actor.AddMaterial("../src/shaders/lit_shadows.glsl");
-  // actor.AddModel()
   ground.AddModel("../res/models/ground/ground.obj");
   ground.AddMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddChild(&actor);
-  actor.SetPosition(glm::vec3(3.0f, 3.0f, 0.0f));
+  // actor.SetPosition(glm::vec3(3.0f, 3.0f, 0.0f));
   scene.AddActor(actor);
   // actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
   // scene.AddActor(actor);

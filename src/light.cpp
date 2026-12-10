@@ -27,3 +27,8 @@ glm::vec3 Light::Specular()
 {
   return specular;
 }
+
+void Light::SetPosition(glm::vec3 pos)
+{
+  position = pos;
+}

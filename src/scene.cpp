@@ -2,8 +2,6 @@
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/gtx/string_cast.hpp>
 #include "scene.h"
 #include "point_light.h"
 #include "directional_light.h"
@@ -35,14 +33,21 @@ void Scene::Initialize()
   glReadBuffer(GL_NONE);
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
+  dLight.SetPosition(glm::vec3(-12.0f, 15.0f, 0.0f));
+  dLight.SetDirection(glm::vec3(1.0f, -0.6f, 0.0f));
+
   parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
 
   float angle = 0.0f;
   for(int i = 0; i < 6; i++){
     Actor child;
+    child.AddModel("../res/models/sphere/uvsphere.obj");
+    child.AddMaterial("../src/shaders/lit_tex.glsl");
+    child.AddDirLight(dLight);
     float x = radius * glm::cos(angle);
     float z = radius * glm::sin(angle);
     glm::vec3 pos = glm::vec3(x, 0.0f, z);
+    child.SetShadowTex(depthTex);
     child.SetPosition(pos);
     children.push_back(child);
     angle += 45.0f;
@@ -120,10 +125,9 @@ void Scene::DrawScene()
   glm::mat3 norm = glm::mat3(1.0f);
 
   glm::vec3 pos = dLight.Position();
-  pos.y *= 3;
 
-  view = glm::lookAt(pos, dLight.Direction(), glm::vec3(0.0f, 1.0f, 0.0f));
-  projection = glm::ortho(-10.0f, 10.0f, -10-.0f, 10.0f, 0.01f, 25.0f);
+  view = glm::lookAt(pos, glm::vec3(0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+  projection = glm::ortho(-100.0f, 100.0f, -100-.0f, 100.0f, 0.01f, 150.0f);
   glm::mat4 lightSpace = projection * view;
   
   shadowMat.UseMaterial();
@@ -137,11 +141,6 @@ void Scene::DrawScene()
   }
 
   parent.UpdateSceneGraph();
-  model = parent.transform.model;
-  norm = glm::transpose(glm::inverse(model));
-  parent.SetTransform(&shadowMat, model, view, projection);
-  parent.SetNorm(norm);
-  parent.Draw(shadowMat);
 
   for(Actor child : children){
     child.UpdateSceneGraph();
@@ -178,20 +177,15 @@ void Scene::DrawScene()
     actor.SetShadow(lightSpace);
     actor.Draw();
   }
-  
-  parent.UpdateSceneGraph();
-  model = parent.transform.model;
-  norm = glm::transpose(glm::inverse(model));
-  parent.SetTransform( model, view, projection);
-  parent.SetNorm(norm);
-  parent.Draw();
 
   for(Actor child : children){
+    child.SetCamPos(camera.Position());
     child.UpdateSceneGraph();
     model = child.transform.model;
     norm = glm::transpose(glm::inverse(model));
     child.SetTransform(model, view, projection);
     child.SetNorm(norm);
+    child.SetShadow(lightSpace);
     child.Draw();
   }
 }

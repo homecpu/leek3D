@@ -18,6 +18,8 @@ class Light
   glm::vec3 Ambient();
   glm::vec3 Diffuse();
   glm::vec3 Specular();
+
+  void SetPosition(glm::vec3 pos);
 };
 
 #endif
