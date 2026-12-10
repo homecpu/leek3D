@@ -33,7 +33,7 @@ target_sources(leek3D
     src/collider_sphere.cpp
     src/physics_engine.cpp
 
-    src/particle_emitter.cpp
+    # src/particle_emitter.cpp
 )
 
 target_link_libraries(leek3D glfw OpenGL::GL glm::glm assimp::assimp)

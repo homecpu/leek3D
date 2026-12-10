@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <glm/glm.hpp>
+#include "material.h"
 
 struct Particle
 {
@@ -28,8 +29,11 @@ class ParticleEmitter
   Material material;
   glm::vec3 position{};
   std::vector<Particle> particles{};
+  int lastUsedParticle{};
 
   void Initialize();
+  // int UnusedParticle();
+  // void RespawnParticle(Particle& particle);
 
   public:
   unsigned int particleCount{100};
