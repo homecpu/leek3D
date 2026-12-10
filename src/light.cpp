@@ -32,3 +32,10 @@ void Light::SetPosition(glm::vec3 pos)
 {
   position = pos;
 }
+
+ void Light::SetColor(glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
+ {
+   ambient = amb;
+   diffuse = diff;
+   specular = spec;
+ }

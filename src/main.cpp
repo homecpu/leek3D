@@ -20,7 +20,7 @@
   Move texture loading from model to material class.
   Remove model requirement from actor.
   Make lights inherit from actor.
-  Rework shadow system.
+  Rework shadow system - better solution for getting shadow texture to actor materials.
 */
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);

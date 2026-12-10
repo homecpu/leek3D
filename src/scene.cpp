@@ -35,12 +35,17 @@ void Scene::Initialize()
 
   dLight.SetPosition(glm::vec3(-12.0f, 15.0f, 0.0f));
   dLight.SetDirection(glm::vec3(1.0f, -0.6f, 0.0f));
+  glm::vec3 col = glm::vec3(0.80f, 0.65f, 0.43f);
+  dLight.SetColor(col, glm::vec3(1.0f), col);
 
   parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
 
   float angle = 0.0f;
   for(int i = 0; i < 6; i++){
     Actor child;
+    ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
+    child.collider = collider;
+    child.UpdateCollider();
     child.AddModel("../res/models/sphere/uvsphere.obj");
     child.AddMaterial("../src/shaders/lit_tex.glsl");
     child.AddDirLight(dLight);
@@ -74,6 +79,24 @@ void Scene::ProcessPhysics()
       std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
     }
   }
+
+  for(int i = 0; i < children.size(); i++){
+    if(!children[i].collider)
+      continue;
+  
+    children[i].UpdateCollider();
+    if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(children[i].collider)){
+      physics.TestSphereSphere(*camera.GetCollider(), *cs);
+      // std::cout << cs->center.x << ":"  << cs->center.y << ":" << cs->center.z << '\n';
+    }
+    else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(children[i].collider)){
+      physics.TestSpherePlane(*camera.GetCollider(), *cp);
+    }
+    else{
+      std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
+    }
+  }
+
 
   camera.UpdatePhysics();
 

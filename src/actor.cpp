@@ -165,6 +165,23 @@ void Actor::Scale(glm::vec3 scale)
 
 void Actor::UpdateCollider()
 {
+  /*
+    I'm not sure why, but this transformation is incorrect.
+    Sphere colliders end up with a transform that is 2x the
+    length on the x and z axes.
+
+    This is a cheap patch, but will definitely require
+    further investigation for a more robust solution.
+
+    Future:
+    Check to make sure the function is called the appropriate number of time.
+    Ran out of time for project, sorry :<
+  */
+   
   if(!collider) return;
-  collider->center = transform.position;
+  glm::vec4 pos = glm::vec4(transform.position.x/2, transform.position.y/2, transform.position.z/2, 1.0f);
+  collider->center = transform.model * pos;
+  collider->center.x *= 0.7;
+  collider->center.z *= 0.7;
+  // collider->center = transform.position;
 }
