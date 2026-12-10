@@ -35,14 +35,17 @@ void Scene::Initialize()
   glReadBuffer(GL_NONE);
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
+  parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
+
   float angle = 0.0f;
-  for(int i = 0; i < 5; i++){
+  for(int i = 0; i < 6; i++){
     Actor child;
     float x = radius * glm::cos(angle);
     float z = radius * glm::sin(angle);
-    child.SetPosition(x, 0.0f, z);
+    glm::vec3 pos = glm::vec3(x, 0.0f, z);
+    child.SetPosition(pos);
     children.push_back(child);
-    angle += 72.0f;
+    angle += 45.0f;
   }
 
   for(int i = 0; i < children.size(); i++)
@@ -52,16 +55,15 @@ void Scene::Initialize()
 void Scene::ProcessPhysics()
 {
   for(int i = 0; i < actors.size(); i++){
-    if(!actors[i].collider){
+    if(!actors[i].collider)
       continue;
-    }
+    
     actors[i].UpdateCollider();
     if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(actors[i].collider)){
       physics.TestSphereSphere(*camera.GetCollider(), *cs);
     }
     else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(actors[i].collider)){
       physics.TestSpherePlane(*camera.GetCollider(), *cp);
-      std::cout << glm::to_string(cp->Normal()) << '\n';
     }
     else{
       std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
@@ -69,6 +71,10 @@ void Scene::ProcessPhysics()
   }
 
   camera.UpdatePhysics();
+
+  // Spin parent.
+  glm::vec3 rot = glm::vec3(0.0f, time * 10, 0.0f);
+  parent.Rotate(rot);
 }
 
 Camera* Scene::CamPtr()
@@ -81,7 +87,6 @@ void Scene::AddActor(Actor actor)
   actor.AddDirLight(dLight);
   actor.SetShadowTex(depthTex);
   actors.push_back(actor);
-  std::cout << actors.size() << '\n';
 }
 
 void Scene::AddLight(Light light)
@@ -108,9 +113,6 @@ void Scene::DrawScene()
   glViewport(0, 0, SHADOW_W, SHADOW_H);
   glBindFramebuffer(GL_FRAMEBUFFER, depthFBO);
   glClear(GL_DEPTH_BUFFER_BIT);
-  // glViewport(0, 0, viewportWidth, viewportHeight);
-  // glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-  // glBindFramebuffer(GL_FRAMEBUFFER, 0);
   
   glm::mat4 model = glm::mat4(1.0f);
   glm::mat4 view = glm::mat4(1.0f);
@@ -145,6 +147,9 @@ void Scene::DrawScene()
     child.UpdateSceneGraph();
     model = child.transform.model;
     norm = glm::transpose(glm::inverse(model));
+    child.SetTransform(&shadowMat, model, view, projection);
+    child.SetNorm(norm);
+    child.Draw(shadowMat);
   }
 
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -172,5 +177,21 @@ void Scene::DrawScene()
     actor.SetNorm(norm);
     actor.SetShadow(lightSpace);
     actor.Draw();
+  }
+  
+  parent.UpdateSceneGraph();
+  model = parent.transform.model;
+  norm = glm::transpose(glm::inverse(model));
+  parent.SetTransform( model, view, projection);
+  parent.SetNorm(norm);
+  parent.Draw();
+
+  for(Actor child : children){
+    child.UpdateSceneGraph();
+    model = child.transform.model;
+    norm = glm::transpose(glm::inverse(model));
+    child.SetTransform(model, view, projection);
+    child.SetNorm(norm);
+    child.Draw();
   }
 }

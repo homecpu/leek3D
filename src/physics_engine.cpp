@@ -19,8 +19,6 @@ void PhysicsEngine::TestSpherePlane(ColliderSphere& sphere, ColliderPlane& plane
     glm::vec3 delta = (-distance) * plane.Normal();
     sphere.center += delta;
   }
-
-  std::cout << glm::to_string(sphere.center) << '\n';
 }
 
 void PhysicsEngine::TestSphereSphere(ColliderSphere& sphere1, ColliderSphere& sphere2)

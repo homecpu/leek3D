@@ -75,40 +75,18 @@ int main()
 
   ColliderPlane collider{};
 
-  actor.AddMaterial("../src/shaders/lit_tex.glsl");
+  actor.AddMaterial("../src/shaders/lit_shadows.glsl");
+  // actor.AddModel()
   ground.AddModel("../res/models/ground/ground.obj");
   ground.AddMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddChild(&actor);
-  actor.SetPosition(glm::vec3(3.0f, 1.0f, 0.0f));
+  actor.SetPosition(glm::vec3(3.0f, 3.0f, 0.0f));
   scene.AddActor(actor);
-  actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
-  scene.AddActor(actor);
-  ground.SetPosition(glm::vec3(0.0f, -10.0f, 0.0f));
+  // actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
+  // scene.AddActor(actor);
+  ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
   ground.collider = &collider;
   scene.AddActor(ground);
-
-  // Set up scene graph demo.
-  // Actor parent;
-  // parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
-
-  // float radius = 4.0f;
-  // float angle = 0.0f;
-  
-  // std::vector<Actor> children;
-  // for(int i = 0; i < 5; i++){
-  //   Actor child;
-  //   float x = radius * glm::cos(angle);
-  //   float z = radius * glm::sin(angle);
-  //   glm::vec3 position = glm::vec3(x, 0.0f, z);
-  //   children.push_back(child);
-  //   angle += 72.0f;
-  // }
-
-  // for(Actor actor : children)
-  //   parent.AddChild(&actor);
-
-  // scene.AddActor(parent);
-  
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);
 
@@ -119,6 +97,7 @@ int main()
     window.PollEvents();
     ProcessInput(window.WindowPtr());
     
+    scene.time = glfwGetTime();
     scene.ProcessPhysics();
     scene.DrawScene();  
    

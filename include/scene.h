@@ -41,7 +41,7 @@ class Scene
 
   Actor parent;
   std::vector<Actor> children;
-  float radius = 4.0f;
+  float radius = 7.0f;
   
   public:
   Scene();
@@ -52,6 +52,8 @@ class Scene
   void SetViewport(unsigned int width, unsigned int height);
   void ProcessPhysics();
   void DrawScene();
+
+  float time{};
 };
 
 #endif
