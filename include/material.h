@@ -1,6 +1,7 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
 
+#include <vector>
 #include <string>
 #include <glm/glm.hpp>
 
@@ -14,6 +15,7 @@ class Material
 {
   private:
   unsigned int shader{};
+  std::vector<unsigned int> textures{};
   void Compile(const char* vertex, const char* fragment);
   TexFilter filter{};
   
@@ -24,6 +26,8 @@ class Material
   void LoadShader(const char* path);
   void UseMaterial();
   void SetFilter(TexFilter inFilter);
+  void LoadTextures()
+  unsigned int LoadTexFile(const char* path);
 
   // Rework this!
   void SetInt(const char* name, int value);

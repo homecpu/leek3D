@@ -17,7 +17,7 @@
   AABB collision detection.
   Particle System.
 
-  Move texture loading from model to material class.
+  Move texture loading from model to material class. IN PROGRESS.
   Remove model requirement from actor.
   Make lights inherit from actor.
   Rework shadow system - better solution for getting shadow texture to actor materials.
@@ -80,10 +80,7 @@ int main()
   ground.AddModel("../res/models/ground/ground.obj");
   ground.AddMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddChild(&actor);
-  // actor.SetPosition(glm::vec3(3.0f, 3.0f, 0.0f));
   scene.AddActor(actor);
-  // actor.SetPosition(glm::vec3(0.0f, 2.0f, -5.0f));
-  // scene.AddActor(actor);
   ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
   ground.collider = &collider;
   scene.AddActor(ground);

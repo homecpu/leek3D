@@ -3,6 +3,7 @@
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include "stb_image.h"
 #include "material.h"
 
 Material::Material()
@@ -90,6 +91,66 @@ void Material::Compile(const char* vertex, const char* fragment)
 void Material::UseMaterial()
 {
   glUseProgram(shader);
+}
+
+void Material::SetFilter(TexFilter inFilter)
+{
+  filter = inFilter;
+
+  if(filter == TexFilter::Nearest){
+    for(int i = 0; i < textures.size(); i++){
+      glBindTexture(GL_TEXTURE_2D, textures[i]);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+      glBindTexture(GL_TEXTURE_2D, 0);
+    }
+  }
+  
+  else if(filter == TexFilter::Linear){
+    for(int i = 0; i < textures.size(); i++){
+      glBindTexture(GL_TEXTURE_2D, textures[i]);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+      glBindTexture(GL_TEXTURE_2D, 0);
+    }
+  }
+
+  else std::cerr << "Filter option not recognized" << '\n';
+}
+
+unsigned int Material::LoadTexFile(const char* path)
+{
+  std::string fileName = std::string(path);
+  fileName = directory + '/' + fileName;
+
+  int width, height, channels;
+  unsigned char* data = stbi_load(fileName.c_str(), &width, &height, &channels, 0);
+  if(!data){
+    std::cerr << "ERROR::STBI: Failed to load image data at " << fileName << '\n';
+    return 1;
+  }
+
+  GLenum format{};
+  if(channels == 4)
+    format = GL_RGBA;
+  else if(channels == 3)
+    format = GL_RGB;
+  else if(channels == 1)
+    format = GL_RED;
+
+  unsigned int texID{};
+  glGenTextures(1, &texID);
+  glBindTexture(GL_TEXTURE_2D, texID);
+  glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+  glGenerateMipmap(GL_TEXTURE_2D);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+  glBindTexture(GL_TEXTURE_2D, 0);
+
+  stbi_image_free(data);
+  return texID;
 }
 
 void Material::SetInt(const char* name, int value)
