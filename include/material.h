@@ -4,20 +4,28 @@
 #include <vector>
 #include <string>
 #include <glm/glm.hpp>
+// #include <assimp/scene.h>
 
-enum TexFilter
-{
-  Nearest,
-  Linear
-};
+// enum TexFilter
+// {
+//   Nearest,
+//   Linear
+// };
+
+// struct Texture
+// {
+//   unsigned int id{};
+//   std::string type{};
+//   std::string path{};
+// };
 
 class Material
 {
   private:
   unsigned int shader{};
-  std::vector<unsigned int> textures{};
+  // std::vector<Texture> textures{};
   void Compile(const char* vertex, const char* fragment);
-  TexFilter filter{};
+  // TexFilter filter{};
   
   public:
   Material();
@@ -25,9 +33,9 @@ class Material
   Material(std::string path);
   void LoadShader(const char* path);
   void UseMaterial();
-  void SetFilter(TexFilter inFilter);
-  void LoadTextures()
-  unsigned int LoadTexFile(const char* path);
+  // void SetFilter(TexFilter inFilter);
+  // void LoadTextures(aiMaterial* mat, aiTextureType type, std::string name);
+  // unsigned int LoadTexFile(const char* path);
 
   // Rework this!
   void SetInt(const char* name, int value);
