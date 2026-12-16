@@ -22,10 +22,16 @@ class Model
   unsigned int LoadTexFile(const char* path);
 
   public:
+  Material* material{};
+    
   Model();
   Model(std::string path);
+  Model(Material* mat);
+  ~Model();
+  void Draw();
   void Draw(Material &material);
   void AddShadowMap(unsigned int tex);
+  Material* GetMaterial();
 };
 
 #endif

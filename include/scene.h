@@ -1,17 +1,22 @@
 #ifndef SCENE_H
 #define SCENE_H
 
+#include <string>
 #include <vector>
-#include "light.h"
+#include <unordered_map>
 #include "camera.h"
-#include "actor.h"
 #include "material.h"
 #include "skybox.h"
 #include "physics_engine.h"
-
+#include "light.h"
+#include "point_light.h"
 #include "directional_light.h"
+#include "actor.h"
 
-class Model;
+// class Actor;
+// class Model;
+// class Light;
+// class DirectionalLight;
 
 class Scene
 {
@@ -21,13 +26,14 @@ class Scene
   unsigned int viewportWidth = 1600;
   unsigned int viewportHeight = 900;
   
+  std::unordered_map<std::string, Material*> materials{};
+  std::vector<Light> lights{};
+  std::vector<Actor> actors{};
   PhysicsEngine physics;
   Camera camera;
   Skybox skybox;
   DirectionalLight dLight;
   Material shadowMat;
-  std::vector<Actor> actors{};
-  std::vector<Light> lights{};
   unsigned int depthFBO{};
   unsigned int depthTex{};
 

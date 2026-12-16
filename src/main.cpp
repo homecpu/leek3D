@@ -5,6 +5,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "window.h"
+#include "model.h"
 #include "camera.h"
 #include "actor.h"
 #include "scene.h"
@@ -50,6 +51,8 @@ int main()
 
   Window window("leek3D", 1600, 900);
 
+  std::cout << "made window";
+
   // Initialize glad.
   if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
     std::cerr << "Failed to initialize glad. Aborting." << std::endl;
@@ -67,6 +70,8 @@ int main()
   glfwGetFramebufferSize(window.WindowPtr(), &width, &height);
   glViewport(0, 0, width, height);
 
+  std::cout << "start weird1";
+
   Actor actor{};
   Actor ground{};
   Scene scene{};
@@ -75,10 +80,12 @@ int main()
 
   ColliderPlane collider{};
 
+  std::cout << "start weird";
+
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
-  actor.AddMaterial("../src/shaders/lit_shadows.glsl");
+  actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
   ground.AddModel("../res/models/ground/ground.obj");
-  ground.AddMaterial("../src/shaders/lit_shadows.glsl");
+  ground.model->material = new Material("../src/shaders/lit_shadows.glsl");
   ground.AddChild(&actor);
   scene.AddActor(actor);
   ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
@@ -89,14 +96,16 @@ int main()
 
   glEnable(GL_DEPTH_TEST);
 
+  std::cout << "start draw";
+
   while(!window.GetClosing())
   {
     window.PollEvents();
     ProcessInput(window.WindowPtr());
     
     scene.time = glfwGetTime();
-    scene.ProcessPhysics();
-    scene.DrawScene();  
+    // scene.ProcessPhysics();
+    // scene.DrawScene();  
    
     window.SwapBuffers();
   }
