@@ -44,17 +44,6 @@ class Actor
   Actor();
   ~Actor();
   void AddModel(const char* path);
-  // void AddMaterial(const char* path);
-  // void UseMaterial(Material mat);
-  // void SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P);
-  // void SetTransform(Material* mat, glm::mat4 M, glm::mat4 V, glm::mat4 P);
-  // void SetNorm(glm::mat3 N);
-  // void SetNorm(Material* mat, glm::mat3 N);
-  // void SetShadow(glm::mat4 ls);
-  // void SetShadowTex(unsigned int tex);
-  // void AddDirLight(DirectionalLight dLight);
-  // void AddPointLight(PointLight pLight);
-  // void SetCamPos(glm::vec3 camPos);
   void Draw();
   void Draw(Material mat);
 
