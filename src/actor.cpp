@@ -17,12 +17,13 @@ Actor::Actor()
 
 Actor::~Actor()
 {
+  // Current scene function AddActor creating a double free error.
+  // Will replace soon to prevent memory leaks.
   // delete model;
 }
 
 void Actor::Draw()
 {
-  // model.Draw(*material);
   if(model)
     model->Draw();
 }
@@ -35,85 +36,8 @@ void Actor::Draw(Material mat)
 
 void Actor::AddModel(const char* path)
 {
-  // model = Model(path);
   model = new Model(path);
 }
-
-// void Actor::AddMaterial(const char* path)
-// {
-//   material = Material(path);
-// }
-
-// void Actor::UseMaterial(Material mat)
-// {
-//   material = mat;
-// }
-
-// void Actor::AddDirLight(DirectionalLight dLight)
-// {
-//   material.UseMaterial();
-//   material.SetVec3("dLight.ambient", dLight.Ambient());
-//   material.SetVec3("dLight.diffuse", dLight.Diffuse());
-//   material.SetVec3("dLight.specular", dLight.Specular());
-//   material.SetVec3("dLight.direction", dLight.Direction());
-// }
-
-// void Actor::AddPointLight(PointLight pLight)
-// {
-//   material.UseMaterial();
-//   material.SetVec3("pLight.position", pLight.Position());
-//   material.SetVec3("pLight.ambient", pLight.Ambient());
-//   material.SetVec3("pLight.diffuse", pLight.Diffuse());
-//   material.SetVec3("pLight.specular", pLight.Specular());
-//   material.SetFloat("pLight.", pLight.Constant());
-//   material.SetFloat("pLight.", pLight.Linear());
-//   material.SetFloat("pLight.", pLight.Quadratic());
-// }
-
-// void Actor::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P)
-// {
-//   material.UseMaterial();
-//   material.SetMat4("model", M);
-//   material.SetMat4("view", V);
-//   material.SetMat4("projection", P);
-// }
-
-// void Actor::SetTransform(Material* mat, glm::mat4 M, glm::mat4 V, glm::mat4 P)
-// {
-//   mat->UseMaterial();
-//   mat->SetMat4("model", M);
-//   mat->SetMat4("view", V);
-//   mat->SetMat4("projection", P);
-// }
-
-// void Actor::SetNorm(glm::mat3 N)
-// {
-//   material.UseMaterial();
-//   material.SetMat3("norm", N);
-// }
-
-// void Actor::SetNorm(Material* mat, glm::mat3 N)
-// {
-//   mat->UseMaterial();
-//   mat->SetMat3("norm", N);
-// }
-
-// void Actor::SetShadow(glm::mat4 ls)
-// {
-//   material.UseMaterial();
-//   material.SetMat4("lightSpace", ls);
-// }
-
-// void Actor::SetShadowTex(unsigned int tex)
-// {
-//   model.AddShadowMap(tex);
-// }
-
-// void Actor::SetCamPos(glm::vec3 camPos)
-// {
-//   material.UseMaterial();
-//   material.SetVec3("camPos", camPos);
-// }
 
 void Actor::AddChild(Actor* child)
 {

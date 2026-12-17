@@ -29,7 +29,6 @@ class Material
   std::vector<Texture> textures{};
 
   void Compile(const char* vertex, const char* fragment);
-  // unsigned int LoadTexFile(const char* path);
   
   public:
   Material();
@@ -40,7 +39,6 @@ class Material
   void UseMaterial();
   void SetFilter(TexFilter inFilter);
   void BindMeshTextures(std::vector<Texture> inTex);
-  // void LoadTextures(aiMaterial* mat, aiTextureType type, std::string name);
 
   // Rework this!
   void SetInt(const char* name, int value);
