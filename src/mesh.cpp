@@ -9,6 +9,12 @@
 //   LoadDefault();
 // }
 
+Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices)
+: vertices(vertices), indices(indices)
+{
+  Initialize();
+}
+
 Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures)
 : vertices(vertices), indices(indices), textures(textures)
 {
@@ -79,26 +85,10 @@ void Mesh::AddShadowMap(unsigned int id)
 
 void Mesh::DrawMesh(Material &material)
 {
-  unsigned int nDiff = 1;
-  unsigned int nSpec = 1;
-  material.UseMaterial();
-
-  // Bind textures and set tex uniforms.
-  for(int i = 0; i < textures.size(); i++){
-    glActiveTexture(GL_TEXTURE0 + i);
-    std::string number{};
-    std::string name = textures[i].type;
-
-    if(name == "diffuse")
-      number = std::to_string(nDiff++);
-    else if(name == "specular")
-      number = std::to_string(nSpec++);
-
-    glBindTexture(GL_TEXTURE_2D, textures[i].id);
-    material.SetInt(("material." + name + number).c_str(), i);
-  }
+  material.BindMeshTextures(textures);
 
   // Draw mesh.
+  material.UseMaterial();
   glBindVertexArray(vao);
   glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
   glBindVertexArray(0);

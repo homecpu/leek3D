@@ -19,13 +19,37 @@ Model::Model(std::string path)
   LoadModel(path);
 }
 
+Model::Model(Material* mat)
+: material(mat)
+{
+  LoadModel("../res/models/cube/Cube.obj");
+}
+
+Model::~Model()
+{
+  delete material;
+}
+
+Material* Model::GetMaterial()
+{
+  return material;
+}
+
 void Model::AddShadowMap(unsigned int tex)
 {
-  // for(Mesh mesh : meshes)
-  //   mesh.AddShadowMap(tex);
-
   for(int i = 0; i < meshes.size(); i++)
     meshes[i].AddShadowMap(tex);
+}
+
+void Model::Draw()
+{
+  if(!material){
+    std::cerr << "No material assigned to model." << '\n';
+    return;
+  }
+
+  for(int i = 0; i < meshes.size(); i++)
+    meshes[i].DrawMesh(*material);
 }
 
 void Model::Draw(Material &material)

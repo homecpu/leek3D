@@ -13,6 +13,7 @@ class Light
 
   public:
   Light();
+  virtual ~Light() = default;
   Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec);
   glm::vec3 Position();
   glm::vec3 Ambient();

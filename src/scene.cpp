@@ -3,8 +3,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include "scene.h"
-#include "point_light.h"
-#include "directional_light.h"
+#include "model.h"
 
 #include "collider_plane.h"
 #include "collider_sphere.h"
@@ -40,26 +39,25 @@ void Scene::Initialize()
 
   parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
 
-  float angle = 0.0f;
   for(int i = 0; i < 6; i++){
+    std::cout << "start iteration \n";
     Actor child;
-    ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
-    child.collider = collider;
-    child.UpdateCollider();
-    child.AddModel("../res/models/sphere/uvsphere.obj");
-    child.AddMaterial("../src/shaders/lit_tex.glsl");
-    child.AddDirLight(dLight);
-    float x = radius * glm::cos(angle);
-    float z = radius * glm::sin(angle);
-    glm::vec3 pos = glm::vec3(x, 0.0f, z);
-    child.SetShadowTex(depthTex);
-    child.SetPosition(pos);
-    children.push_back(child);
-    angle += 45.0f;
+  //   ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
+  //   child.collider = collider;
+  //   child.UpdateCollider();
+  //   child.AddModel("../res/models/sphere/uvsphere.obj");
+  //   child.model->material = new Material("../src/shaders/lit_tex.glsl");
+
+  //   // Set position.
+  //   float x = radius * glm::cos(i * 45.0f);
+  //   float z = radius * glm::sin(i * 45.0f);
+  //   glm::vec3 pos = glm::vec3(x, 0.0f, z);
+  //   child.SetPosition(pos);
+  //   children.push_back(child);
   }
 
-  for(int i = 0; i < children.size(); i++)
-    parent.AddChild(&children[i]);
+  // for(int i = 0; i < children.size(); i++)
+  //   parent.AddChild(&children[i]);
 }
 
 void Scene::ProcessPhysics()
@@ -80,29 +78,29 @@ void Scene::ProcessPhysics()
     }
   }
 
-  for(int i = 0; i < children.size(); i++){
-    if(!children[i].collider)
-      continue;
+  // for(int i = 0; i < children.size(); i++){
+  //   if(!children[i].collider)
+  //     continue;
   
-    children[i].UpdateCollider();
-    if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(children[i].collider)){
-      physics.TestSphereSphere(*camera.GetCollider(), *cs);
-      // std::cout << cs->center.x << ":"  << cs->center.y << ":" << cs->center.z << '\n';
-    }
-    else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(children[i].collider)){
-      physics.TestSpherePlane(*camera.GetCollider(), *cp);
-    }
-    else{
-      std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
-    }
-  }
+  //   children[i].UpdateCollider();
+  //   if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(children[i].collider)){
+  //     physics.TestSphereSphere(*camera.GetCollider(), *cs);
+  //     // std::cout << cs->center.x << ":"  << cs->center.y << ":" << cs->center.z << '\n';
+  //   }
+  //   else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(children[i].collider)){
+  //     physics.TestSpherePlane(*camera.GetCollider(), *cp);
+  //   }
+  //   else{
+  //     std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
+  //   }
+  // }
 
 
   camera.UpdatePhysics();
 
   // Spin parent.
-  glm::vec3 rot = glm::vec3(0.0f, time * 10, 0.0f);
-  parent.Rotate(rot);
+  // glm::vec3 rot = glm::vec3(0.0f, time * 10, 0.0f);
+  // parent.Rotate(rot);
 }
 
 Camera* Scene::CamPtr()
@@ -112,9 +110,19 @@ Camera* Scene::CamPtr()
 
 void Scene::AddActor(Actor actor)
 {
-  actor.AddDirLight(dLight);
-  actor.SetShadowTex(depthTex);
+  // actor.AddDirLight(dLight);
+  // actor.SetShadowTex(depthTex);
+  if(actor.model){
+    if(actor.model->material){
+      actor.model->material->AddLight("dLight", &dLight);
+      actor.model->material->AddTexture(depthTex, "shadow");
+      std::cout << "Initialized actor material. \n";
+    }
+  }
+
+  std::cout << "pushing actor\n";
   actors.push_back(actor);
+  std::cout << "actor pushed \n";
 }
 
 void Scene::AddLight(Light light)
@@ -125,8 +133,11 @@ void Scene::AddLight(Light light)
 void Scene::AddDirLight(DirectionalLight dirLight)
 {
   dLight = dirLight;
-  for(Actor actor : actors)
-    actor.AddDirLight(dLight);
+  for(int i = 0; i < actors.size(); i++){
+    if(actors[i].model)
+    if(actors[i].model->material)
+      actors[i].model->material->AddLight("dLight", &dLight);
+  }
 }
 
 void Scene::SetViewport(unsigned int width, unsigned int height)
@@ -156,10 +167,12 @@ void Scene::DrawScene()
   shadowMat.UseMaterial();
   for(Actor actor : actors){
     actor.UpdateSceneGraph();
+    if(!actor.model) 
+      continue;
+    
     model = actor.transform.model;
     norm = glm::transpose(glm::inverse(model));
-    actor.SetTransform(&shadowMat, model, view, projection);
-    actor.SetNorm(&shadowMat, norm);
+    shadowMat.SetTransform(model, view, projection, norm);
     actor.Draw(shadowMat);
   }
 
@@ -169,8 +182,7 @@ void Scene::DrawScene()
     child.UpdateSceneGraph();
     model = child.transform.model;
     norm = glm::transpose(glm::inverse(model));
-    child.SetTransform(&shadowMat, model, view, projection);
-    child.SetNorm(norm);
+    shadowMat.SetTransform(model, view, projection, norm);
     child.Draw(shadowMat);
   }
 
@@ -191,24 +203,27 @@ void Scene::DrawScene()
   skybox.Draw();
 
   for(Actor actor : actors){
-    actor.SetCamPos(camera.Position());
     actor.UpdateSceneGraph();
+    if(!actor.model)
+      continue;
+
+    
     model = actor.transform.model;
     norm = glm::transpose(glm::inverse(model));
-    actor.SetTransform(model, view, projection);
-    actor.SetNorm(norm);
-    actor.SetShadow(lightSpace);
+    actor.model->material->UseMaterial();
+    actor.model->material->SetVec3("camPos", camera.Position());
+    actor.model->material->SetTransform(model, view, projection, norm);
+    actor.model->material->SetMat4("lightSpace", lightSpace);
     actor.Draw();
   }
 
   for(Actor child : children){
-    child.SetCamPos(camera.Position());
     child.UpdateSceneGraph();
     model = child.transform.model;
     norm = glm::transpose(glm::inverse(model));
-    child.SetTransform(model, view, projection);
-    child.SetNorm(norm);
-    child.SetShadow(lightSpace);
+    child.model->material->SetVec3("camPos", camera.Position());
+    child.model->material->SetTransform(model, view, projection, norm);
+    child.model->material->SetMat4("lightSpace", lightSpace);
     child.Draw();
   }
 }

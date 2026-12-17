@@ -5,6 +5,8 @@
 #include <vector>
 #include <string>
 
+#include "material.h"
+
 struct Vertex
 {
   glm::vec3 position{};
@@ -12,14 +14,14 @@ struct Vertex
   glm::vec2 texcoord{};
 };
 
-struct Texture
-{
-  unsigned int id{};
-  std::string type{};
-  std::string path{};
-};
+// struct Texture
+// {
+//   unsigned int id{};
+//   std::string type{};
+//   std::string path{};
+// };
 
-class Material;
+// class Material;
 
 class Mesh
 {
@@ -35,6 +37,7 @@ class Mesh
 
   public:
   Mesh();
+  Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices);
   Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
   
   void Initialize();
