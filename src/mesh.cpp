@@ -89,7 +89,7 @@ void Mesh::DrawMesh(Material &material)
   // unsigned int nSpec = 1;
   // material.UseMaterial();
 
-  // Bind textures and set tex uniforms.
+  // // Bind textures and set tex uniforms.
   // for(int i = 0; i < textures.size(); i++){
   //   glActiveTexture(GL_TEXTURE0 + i);
   //   std::string number{};

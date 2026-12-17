@@ -17,7 +17,7 @@ Actor::Actor()
 
 Actor::~Actor()
 {
-  delete model;
+  // delete model;
 }
 
 void Actor::Draw()

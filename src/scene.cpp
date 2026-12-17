@@ -39,28 +39,28 @@ void Scene::Initialize()
 
   parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
 
-  float angle = 0.0f;
-  for(int i = 0; i < 6; i++){
-    Actor child;
-    ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
-    child.collider = collider;
-    child.UpdateCollider();
-    child.AddModel("../res/models/sphere/uvsphere.obj");
-    child.model->material = new Material("../src/shaders/lit_tex.glsl");
-    // child.AddDirLight(dLight);
+  // float angle = 0.0f;
+  // for(int i = 0; i < 6; i++){
+  //   Actor child;
+  //   ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
+  //   child.collider = collider;
+  //   child.UpdateCollider();
+  //   child.AddModel("../res/models/sphere/uvsphere.obj");
+  //   child.model->material = new Material("../src/shaders/lit_tex.glsl");
+  //   // child.AddDirLight(dLight);
 
-    // Set position.
-    float x = radius * glm::cos(angle);
-    float z = radius * glm::sin(angle);
-    glm::vec3 pos = glm::vec3(x, 0.0f, z);
-    // child.SetShadowTex(depthTex);
-    child.SetPosition(pos);
-    children.push_back(child);
-    angle += 45.0f;
-  }
+  //   // Set position.
+  //   float x = radius * glm::cos(i * 45.0f);
+  //   float z = radius * glm::sin(i * 45.0f);
+  //   glm::vec3 pos = glm::vec3(x, 0.0f, z);
+  //   // child.SetShadowTex(depthTex);
+  //   child.SetPosition(pos);
+  //   children.push_back(child);
+  //   // angle += 45.0f;
+  // }
 
-  for(int i = 0; i < children.size(); i++)
-    parent.AddChild(&children[i]);
+  // for(int i = 0; i < children.size(); i++)
+  //   parent.AddChild(&children[i]);
 }
 
 void Scene::ProcessPhysics()
@@ -81,29 +81,29 @@ void Scene::ProcessPhysics()
     }
   }
 
-  for(int i = 0; i < children.size(); i++){
-    if(!children[i].collider)
-      continue;
+  // for(int i = 0; i < children.size(); i++){
+  //   if(!children[i].collider)
+  //     continue;
   
-    children[i].UpdateCollider();
-    if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(children[i].collider)){
-      physics.TestSphereSphere(*camera.GetCollider(), *cs);
-      // std::cout << cs->center.x << ":"  << cs->center.y << ":" << cs->center.z << '\n';
-    }
-    else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(children[i].collider)){
-      physics.TestSpherePlane(*camera.GetCollider(), *cp);
-    }
-    else{
-      std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
-    }
-  }
+  //   children[i].UpdateCollider();
+  //   if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(children[i].collider)){
+  //     physics.TestSphereSphere(*camera.GetCollider(), *cs);
+  //     // std::cout << cs->center.x << ":"  << cs->center.y << ":" << cs->center.z << '\n';
+  //   }
+  //   else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(children[i].collider)){
+  //     physics.TestSpherePlane(*camera.GetCollider(), *cp);
+  //   }
+  //   else{
+  //     std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
+  //   }
+  // }
 
 
   camera.UpdatePhysics();
 
   // Spin parent.
-  glm::vec3 rot = glm::vec3(0.0f, time * 10, 0.0f);
-  parent.Rotate(rot);
+  // glm::vec3 rot = glm::vec3(0.0f, time * 10, 0.0f);
+  // parent.Rotate(rot);
 }
 
 Camera* Scene::CamPtr()
@@ -119,10 +119,13 @@ void Scene::AddActor(Actor actor)
     if(actor.model->material){
       actor.model->material->AddLight("dLight", &dLight);
       actor.model->material->AddTexture(depthTex, "shadow");
+      std::cout << "Initialized actor material. \n";
     }
   }
-  
+
+  std::cout << "pushing actor\n";
   actors.push_back(actor);
+  std::cout << "actor pushed \n";
 }
 
 void Scene::AddLight(Light light)
@@ -181,17 +184,17 @@ void Scene::DrawScene()
     actor.Draw(shadowMat);
   }
 
-  parent.UpdateSceneGraph();
+  // parent.UpdateSceneGraph();
 
-  for(Actor child : children){
-    child.UpdateSceneGraph();
-    model = child.transform.model;
-    norm = glm::transpose(glm::inverse(model));
-    shadowMat.SetTransform(model, view, projection, norm);
-    // child.SetTransform(&shadowMat, model, view, projection);
-    // child.SetNorm(norm);
-    child.Draw(shadowMat);
-  }
+  // for(Actor child : children){
+  //   child.UpdateSceneGraph();
+  //   model = child.transform.model;
+  //   norm = glm::transpose(glm::inverse(model));
+  //   shadowMat.SetTransform(model, view, projection, norm);
+  //   // child.SetTransform(&shadowMat, model, view, projection);
+  //   // child.SetNorm(norm);
+  //   child.Draw(shadowMat);
+  // }
 
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -221,23 +224,24 @@ void Scene::DrawScene()
     // actor.SetTransform(model, view, projection);
     // actor.SetNorm(norm);
     // actor.SetShadow(lightSpace);
+    actor.model->material->UseMaterial();
     actor.model->material->SetVec3("camPos", camera.Position());
     actor.model->material->SetTransform(model, view, projection, norm);
     actor.model->material->SetMat4("lightSpace", lightSpace);
     actor.Draw();
   }
 
-  for(Actor child : children){
-    // child.SetCamPos(camera.Position());
-    child.UpdateSceneGraph();
-    model = child.transform.model;
-    norm = glm::transpose(glm::inverse(model));
-    // child.SetTransform(model, view, projection);
-    // child.SetNorm(norm);
-    // child.SetShadow(lightSpace);
-    child.model->material->SetVec3("camPos", camera.Position());
-    child.model->material->SetTransform(model, view, projection, norm);
-    child.model->material->SetMat4("lightSpace", lightSpace);
-    child.Draw();
-  }
+  // for(Actor child : children){
+  //   // child.SetCamPos(camera.Position());
+  //   child.UpdateSceneGraph();
+  //   model = child.transform.model;
+  //   norm = glm::transpose(glm::inverse(model));
+  //   // child.SetTransform(model, view, projection);
+  //   // child.SetNorm(norm);
+  //   // child.SetShadow(lightSpace);
+  //   child.model->material->SetVec3("camPos", camera.Position());
+  //   child.model->material->SetTransform(model, view, projection, norm);
+  //   child.model->material->SetMat4("lightSpace", lightSpace);
+  //   child.Draw();
+  // }
 }

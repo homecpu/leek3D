@@ -265,6 +265,7 @@ void Material::SetMat4(const char* name, glm::mat4 value)
 
 void Material::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P, glm::mat3 N)
 {
+  UseMaterial();
   SetMat4("model", M);
   SetMat4("view", V);
   SetMat4("projection", P);
@@ -277,19 +278,22 @@ void Material::AddLight(std::string name, Light* light)
     std::cerr << "Light pointer was null. Light data transfer aborted." << '\n';
     return;
   }
-  
+
+  UseMaterial();
   SetVec3((name + ".ambient").c_str(), light->Ambient());
   SetVec3((name + ".diffuse").c_str(), light->Diffuse());
   SetVec3((name + ".specular").c_str(), light->Specular());
 
   if(DirectionalLight* dl = dynamic_cast<DirectionalLight*>(light)){
     SetVec3((name + ".direction").c_str(), dl->Direction());
+    std::cout << "added dlight" << '\n';
   }
   else if(PointLight* pl = dynamic_cast<PointLight*>(light)){
     SetVec3((name + ".position").c_str(), pl->Position());
     SetFloat((name + ".constant").c_str(), pl->Constant());
     SetFloat((name + ".linear").c_str(), pl->Linear());
     SetFloat((name + ".quadratic").c_str(), pl->Quadratic());
+    std::cout << "added plight" << '\n';
   }
   else std::cout << "Light type could not be deduced." << '\n';
 }

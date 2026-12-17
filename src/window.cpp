@@ -4,13 +4,11 @@
 Window::Window(const char* title, unsigned int width, unsigned int height)
 : title(title), width(width), height(height)
 {
-  std::cout << "make window";
   Initialize();
 }
 
 void Window::Initialize()
 {
-  std::cout << "make window";
   if(!glfwInit()){
     std::cerr << "Failed to initialize glfw." << std::endl;
     return;

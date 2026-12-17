@@ -51,7 +51,7 @@ int main()
 
   Window window("leek3D", 1600, 900);
 
-  std::cout << "made window";
+  std::cout << "made window \n";
 
   // Initialize glad.
   if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
@@ -70,7 +70,7 @@ int main()
   glfwGetFramebufferSize(window.WindowPtr(), &width, &height);
   glViewport(0, 0, width, height);
 
-  std::cout << "start weird1";
+  std::cout << "Start making actors and scene \n";
 
   Actor actor{};
   Actor ground{};
@@ -80,7 +80,7 @@ int main()
 
   ColliderPlane collider{};
 
-  std::cout << "start weird";
+  std::cout << "Add models and such to actors \n";
 
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
   actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
@@ -96,7 +96,7 @@ int main()
 
   glEnable(GL_DEPTH_TEST);
 
-  std::cout << "start draw";
+  std::cout << "start draw \n";
 
   while(!window.GetClosing())
   {
@@ -104,13 +104,14 @@ int main()
     ProcessInput(window.WindowPtr());
     
     scene.time = glfwGetTime();
-    // scene.ProcessPhysics();
-    // scene.DrawScene();  
+    scene.ProcessPhysics();
+    scene.DrawScene();  
    
     window.SwapBuffers();
   }
 
   global::camera = nullptr;
+  std::cout << "closing program \n";
   return 0;
 }
 
