@@ -18,7 +18,6 @@
   AABB collision detection.
   Particle System.
 
-  Move texture loading from model to material class. IN PROGRESS.
   Remove model requirement from actor.
   Make lights inherit from actor.
   Rework shadow system - better solution for getting shadow texture to actor materials.

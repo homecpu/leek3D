@@ -3,12 +3,10 @@
 
 #include <vector>
 #include <glm/glm.hpp>
-// #include "model.h"
 
 /*
   TODO:
-  Refactor material into model class.
-  Rework system for sending lighting data to materials.
+  Fix collision detection.
 */
 
 struct Transform
@@ -20,10 +18,7 @@ struct Transform
   glm::mat4 model = glm::mat4(1.0f);
 };
 
-class DirectionalLight;
-class PointLight;
 class Collider;
-
 class Material;
 class Model;
 
@@ -34,12 +29,9 @@ class Actor
   
   public:
   const char* name{};
-  // glm::vec3 position{};
   Transform transform{};
   Model* model{};
   Collider* collider{};
-  Actor* parent{};
-  std::vector<Actor*> children{};
 
   Actor();
   ~Actor();
@@ -48,6 +40,9 @@ class Actor
   void Draw(Material mat);
 
   // SCENE GRAPH.
+  Actor* parent{};
+  std::vector<Actor*> children{};
+
   void AddChild(Actor* child);
   void SetParent(Actor* inParent);
   glm::mat4 LocalModel();
