@@ -6,7 +6,8 @@
 class DirectionalLight : public Light
 {
   private:
-  glm::vec3 direction{};
+  // Direction will be aligned along the light's z axis.
+  // glm::vec3 direction{};
 
   public:
   DirectionalLight();

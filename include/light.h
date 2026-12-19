@@ -3,10 +3,11 @@
 
 #include <glm/glm.hpp>
 
-class Light
+class Light : public Actor
 {
   protected:
-  glm::vec3 position{};
+  // Position now coming from actor transform.
+  // glm::vec3 position{};
   glm::vec3 ambient{};
   glm::vec3 diffuse{};
   glm::vec3 specular{};

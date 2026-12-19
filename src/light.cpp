@@ -10,7 +10,8 @@ Light::Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
 
 glm::vec3 Light::Position()
 {
-  return position;
+  // return position;
+  return transform.position;
 }
 
 glm::vec3 Light::Ambient()
