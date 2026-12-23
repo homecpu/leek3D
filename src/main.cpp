@@ -17,9 +17,6 @@
   TODO:
   AABB collision detection.
   Particle System.
-
-  Remove model requirement from actor.
-  Make lights inherit from actor.
 */
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -49,8 +46,6 @@ int main()
 
   Window window("leek3D", 1600, 900);
 
-  std::cout << "made window \n";
-
   // Initialize glad.
   if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
     std::cerr << "Failed to initialize glad. Aborting." << std::endl;
@@ -68,8 +63,6 @@ int main()
   glfwGetFramebufferSize(window.WindowPtr(), &width, &height);
   glViewport(0, 0, width, height);
 
-  std::cout << "Start making actors and scene \n";
-
   Actor actor{};
   Actor ground{};
   Scene scene{};
@@ -77,8 +70,6 @@ int main()
   global::camera = scene.CamPtr();
 
   ColliderPlane collider{};
-
-  std::cout << "Add models and such to actors \n";
 
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
   actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
@@ -94,8 +85,6 @@ int main()
 
   glEnable(GL_DEPTH_TEST);
 
-  std::cout << "start draw \n";
-
   while(!window.GetClosing())
   {
     window.PollEvents();
@@ -109,7 +98,6 @@ int main()
   }
 
   global::camera = nullptr;
-  std::cout << "closing program \n";
   return 0;
 }
 

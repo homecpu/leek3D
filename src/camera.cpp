@@ -3,40 +3,6 @@
 #include "camera.h"
 #include "collider_sphere.h"
 
-// Camera::Camera()
-// {
-//   position = glm::vec3(0.0f, 0.0f, 3.0f);
-//   forward = glm::vec3(0.0f, 0.0f, -1.0f);
-//   right = glm::normalize(glm::cross(globalUp, forward));
-//   up = glm::cross(forward, right);
-
-//   pitch = 0.0f;
-//   yaw = 0.0f;
-// }
-
-// Camera::Camera(glm::vec3 pos)
-// : position(pos)
-// {  
-//   forward = glm::vec3(0.0f, 0.0f, -1.0f);
-//   right = glm::normalize(glm::cross(globalUp, forward));
-//   up = glm::cross(forward, right);
-  
-//   pitch = 0.0f;
-//   yaw = 0.0f;
-// }
-
-// Camera::Camera(float x, float y, float z)
-// : position(glm::vec3(x, y, z))
-// {
-//   forward = glm::vec3(0.0f, 0.0f, -1.0f);
-//   right = glm::normalize(glm::cross(globalUp, forward));
-//   up = glm::cross(forward, right);
-  
-//   pitch = 0.0f;
-//   yaw = 0.0f;
-// }
-
-
 Camera::Camera()
 : Actor()
 {
@@ -46,9 +12,6 @@ Camera::Camera()
   transform.up = glm::cross(transform.forward, transform.right);
 
   collider = new ColliderSphere();
-
-  // pitch = 0.0f;
-  // yaw = 0.0f;
 }
 
 Camera::Camera(glm::vec3 pos)
@@ -60,9 +23,6 @@ Camera::Camera(glm::vec3 pos)
   transform.up = glm::cross(transform.forward, transform.right);
 
   collider = new ColliderSphere();
-  
-  // pitch = 0.0f;
-  // yaw = 0.0f;
 }
 
 Camera::Camera(float x, float y, float z)
@@ -74,9 +34,6 @@ Camera::Camera(float x, float y, float z)
   transform.up = glm::cross(transform.forward, transform.right);
 
   collider = new ColliderSphere();
-  
-  // pitch = 0.0f;
-  // yaw = 0.0f;
 }
 
 void Camera::SetSpeed(float inSpeed)
@@ -84,40 +41,13 @@ void Camera::SetSpeed(float inSpeed)
   speed = inSpeed;
 }
 
-// void Camera::Move(glm::vec3 direction)
-// {
-//   right = normalize(cross(globalUp, forward));
-//   glm::vec3 dir = direction.z*forward + direction.x*right + direction.y*up;
-//   position += dir * speed;
-//   // collider.center = position;
-//   if(collider)
-//     collider->center = position;
-// }
-
 void Camera::Move(glm::vec3 direction)
 {
-  // transform.right = normalize(cross(transform.globalUp, transform.forward));
   glm::vec3 dir = (direction.z * transform.Forward()) + (direction.x * transform.Right()) + (direction.y * transform.globalUp);
   transform.position += dir * speed;
-  // collider.center = position;
   if(collider)
     collider->center = transform.position;
 }
-
-// Rewrite to be based on actor transform.
-// void Camera::Rotate(float x, float y)
-// {
-//   yaw += x;
-//   pitch -= y;
-//   if(pitch > 89.0f) pitch = 89.0f;
-//   if(pitch < -89.0f) pitch = -89.0f;
-
-//   glm::vec3 direction{};
-//   direction.x = glm::cos(glm::radians(pitch)) * glm::cos(glm::radians(yaw));
-//   direction.y = glm::sin(glm::radians(pitch));
-//   direction.z = glm::cos(glm::radians(pitch)) * glm::sin(glm::radians(yaw));
-//   forward = glm::normalize(direction);
-// }
 
 void Camera::Rotate(float x, float y)
 {
@@ -128,19 +58,7 @@ void Camera::Rotate(float x, float y)
   transform.Forward();
   transform.Right();
   transform.Up();
-
-  // glm::vec3 direction{};
-  // direction.x = glm::cos(glm::radians(pitch)) * glm::cos(glm::radians(yaw));
-  // direction.y = glm::sin(glm::radians(pitch));
-  // direction.z = glm::cos(glm::radians(pitch)) * glm::sin(glm::radians(yaw));
-  // forward = glm::normalize(direction);
 }
-
-// glm::mat4 Camera::GetView()
-// {
-//   glm::mat4 view = glm::lookAt(position, position + forward, globalUp);
-//   return view;
-// }
 
 glm::mat4 Camera::GetView()
 {

@@ -7,8 +7,6 @@
 class Light : public Actor
 {
   protected:
-  // Position now coming from actor transform.
-  // glm::vec3 position{};
   glm::vec3 ambient{};
   glm::vec3 diffuse{};
   glm::vec3 specular{};
@@ -22,7 +20,6 @@ class Light : public Actor
   glm::vec3 Diffuse();
   glm::vec3 Specular();
 
-  // void SetPosition(glm::vec3 pos);
   void SetColor(glm::vec3 amb, glm::vec3 diff, glm::vec3 spec);
 };
 

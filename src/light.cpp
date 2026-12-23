@@ -14,7 +14,6 @@ Light::Light(glm::vec3 pos, glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
 
 glm::vec3 Light::Position()
 {
-  // return position;
   return transform.position;
 }
 
@@ -33,14 +32,9 @@ glm::vec3 Light::Specular()
   return specular;
 }
 
-// void Light::SetPosition(glm::vec3 pos)
-// {
-//   transform.position = pos;
-// }
-
- void Light::SetColor(glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
- {
-   ambient = amb;
-   diffuse = diff;
-   specular = spec;
- }
+void Light::SetColor(glm::vec3 amb, glm::vec3 diff, glm::vec3 spec)
+{
+ ambient = amb;
+ diffuse = diff;
+ specular = spec;
+}

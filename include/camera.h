@@ -3,7 +3,6 @@
 
 #include <glm/glm.hpp>
 #include "actor.h"
-// #include "collider_sphere.h"
 
 /*
   Contains data for calculating the
@@ -15,18 +14,7 @@ class ColliderSphere;
 class Camera : public Actor
 {
   private:
-  // Inherited from actor now.
-  // ColliderSphere collider{};
-    
-  // glm::vec3 position{};
-  // glm::vec3 up{};
-  // glm::vec3 right{};
-  // glm::vec3 forward{};
-  // static constexpr glm::vec3 globalUp = glm::vec3(0.0f, 1.0f, 0.0f);
   float speed = 2.0f;
-
-  // float pitch{};
-  // float yaw{};
 
   float fov{};
   float aspect{};
