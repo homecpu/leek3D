@@ -2,6 +2,7 @@
 #define LIGHT_H
 
 #include <glm/glm.hpp>
+#include "actor.h"
 
 class Light : public Actor
 {
@@ -21,7 +22,7 @@ class Light : public Actor
   glm::vec3 Diffuse();
   glm::vec3 Specular();
 
-  void SetPosition(glm::vec3 pos);
+  // void SetPosition(glm::vec3 pos);
   void SetColor(glm::vec3 amb, glm::vec3 diff, glm::vec3 spec);
 };
 
