@@ -97,7 +97,7 @@ void Camera::SetSpeed(float inSpeed)
 void Camera::Move(glm::vec3 direction)
 {
   // transform.right = normalize(cross(transform.globalUp, transform.forward));
-  glm::vec3 dir = (direction.z * transform.Forward()) + (direction.x * transform.Right()) + (direction.y * transform.Up());
+  glm::vec3 dir = (direction.z * transform.Forward()) + (direction.x * transform.Right()) + (direction.y * transform.globalUp);
   transform.position += dir * speed;
   // collider.center = position;
   if(collider)
