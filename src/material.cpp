@@ -218,14 +218,12 @@ void Material::AddLight(std::string name, Light* light)
 
   if(DirectionalLight* dl = dynamic_cast<DirectionalLight*>(light)){
     SetVec3((name + ".direction").c_str(), dl->Direction());
-    std::cout << "added dlight" << '\n';
   }
   else if(PointLight* pl = dynamic_cast<PointLight*>(light)){
     SetVec3((name + ".position").c_str(), pl->Position());
     SetFloat((name + ".constant").c_str(), pl->Constant());
     SetFloat((name + ".linear").c_str(), pl->Linear());
     SetFloat((name + ".quadratic").c_str(), pl->Quadratic());
-    std::cout << "added plight" << '\n';
   }
   else std::cout << "Light type could not be deduced." << '\n';
 }

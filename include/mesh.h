@@ -14,15 +14,6 @@ struct Vertex
   glm::vec2 texcoord{};
 };
 
-// struct Texture
-// {
-//   unsigned int id{};
-//   std::string type{};
-//   std::string path{};
-// };
-
-// class Material;
-
 class Mesh
 {
   private:

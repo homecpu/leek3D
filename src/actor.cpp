@@ -3,12 +3,43 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "actor.h"
 #include "model.h"
-// #include "mesh.h"
-#include "directional_light.h"
-#include "point_light.h"
 #include "collider.h"
 
-#include <iostream>
+
+glm::vec3 Transform::Up()
+{
+  up = glm::cross(forward, right);
+  return up;
+}
+
+glm::vec3 Transform::Right()
+{
+  right = glm::normalize(glm::cross(globalUp, forward));
+  return right;
+}
+
+glm::vec3 Transform::Forward()
+{
+  glm::vec3 direction{};
+  direction.x = glm::cos(glm::radians(rotation.x)) * glm::cos(glm::radians(rotation.y));
+  direction.y = glm::sin(glm::radians(rotation.x));
+  direction.z = glm::cos(glm::radians(rotation.x)) * glm::sin(glm::radians(rotation.y));
+  forward = glm::normalize(direction);
+  return forward;
+}
+
+glm::mat4 Transform::LocalModel()
+{    
+  const glm::mat4 tX = glm::rotate(glm::mat4(1.0f), glm::radians(rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
+  const glm::mat4 tY = glm::rotate(glm::mat4(1.0f), glm::radians(rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
+  const glm::mat4 tZ = glm::rotate(glm::mat4(1.0f), glm::radians(rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
+
+  const glm::mat4 R = tY * tX * tZ;
+  const glm::mat4 T = glm::translate(glm::mat4(1.0f), position);
+  const glm::mat4 S = glm::scale(glm::mat4(1.0f), scale);
+
+  return T * R * S;
+}
 
 Actor::Actor()
 {
@@ -55,25 +86,12 @@ void Actor::SetParent(Actor* inParent)
   parent = inParent;
 }
 
-glm::mat4 Actor::LocalModel()
-{
-  const glm::mat4 tX = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.x), glm::vec3(1.0f, 0.0f, 0.0f));
-  const glm::mat4 tY = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.y), glm::vec3(0.0f, 1.0f, 0.0f));
-  const glm::mat4 tZ = glm::rotate(glm::mat4(1.0f), glm::radians(transform.rotation.z), glm::vec3(0.0f, 0.0f, 1.0f));
-  
-  const glm::mat4 R = tY * tX * tZ;
-  const glm::mat4 T = glm::translate(glm::mat4(1.0f), transform.position);
-  const glm::mat4 S = glm::scale(glm::mat4(1.0f), transform.scale);
-
-  return T * R * S;
-}
-
 void Actor::UpdateSceneGraph()
 {
   if(parent)
-    transform.model = parent->transform.model * LocalModel();
+    transform.model = parent->transform.model * transform.LocalModel();
   else 
-    transform.model = LocalModel();
+    transform.model = transform.LocalModel();
 
   for(Actor* child : children)
     child->UpdateSceneGraph();
@@ -82,19 +100,34 @@ void Actor::UpdateSceneGraph()
 void Actor::SetPosition(glm::vec3 pos)
 {
   transform.position = pos;
-  transform.model = LocalModel();
+  transform.model = transform.LocalModel();
 }
 
 void Actor::Rotate(glm::vec3 rot)
 {
   transform.rotation = rot;
-  transform.model = LocalModel();
+  transform.model = transform.LocalModel();
 }
 
 void Actor::Scale(glm::vec3 scale)
 {
   transform.scale = scale;
-  transform.model = LocalModel();
+  transform.model = transform.LocalModel();
+}
+
+glm::vec3 Actor::GetPosition()
+{
+  return transform.position;
+}
+
+glm::vec3 Actor::GetRotation()
+{
+  return transform.rotation;
+}
+
+glm::vec3 Actor::GetScale()
+{
+  return transform.scale;
 }
 
 void Actor::UpdateCollider()

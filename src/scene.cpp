@@ -33,14 +33,13 @@ void Scene::Initialize()
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
   dLight.SetPosition(glm::vec3(-12.0f, 15.0f, 0.0f));
-  dLight.SetDirection(glm::vec3(1.0f, -0.6f, 0.0f));
+  dLight.Rotate(glm::vec3(-45.0f, 0.0f, 0.0f));
   glm::vec3 col = glm::vec3(0.80f, 0.65f, 0.43f);
   dLight.SetColor(col, glm::vec3(1.0f), col);
 
   parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
 
   for(int i = 0; i < 6; i++){
-    std::cout << "start iteration \n";
     Actor child;
   //   ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
   //   child.collider = collider;
@@ -110,19 +109,14 @@ Camera* Scene::CamPtr()
 
 void Scene::AddActor(Actor actor)
 {
-  // actor.AddDirLight(dLight);
-  // actor.SetShadowTex(depthTex);
   if(actor.model){
     if(actor.model->material){
       actor.model->material->AddLight("dLight", &dLight);
       actor.model->material->AddTexture(depthTex, "shadow");
-      std::cout << "Initialized actor material. \n";
     }
   }
 
-  std::cout << "pushing actor\n";
   actors.push_back(actor);
-  std::cout << "actor pushed \n";
 }
 
 void Scene::AddLight(Light light)
@@ -152,7 +146,7 @@ void Scene::DrawScene()
   glViewport(0, 0, SHADOW_W, SHADOW_H);
   glBindFramebuffer(GL_FRAMEBUFFER, depthFBO);
   glClear(GL_DEPTH_BUFFER_BIT);
-  
+
   glm::mat4 model = glm::mat4(1.0f);
   glm::mat4 view = glm::mat4(1.0f);
   glm::mat4 projection = glm::mat4(1.0f);

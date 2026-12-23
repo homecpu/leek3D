@@ -13,11 +13,6 @@
 #include "directional_light.h"
 #include "actor.h"
 
-// class Actor;
-// class Model;
-// class Light;
-// class DirectionalLight;
-
 class Scene
 {
   protected:
