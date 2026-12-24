@@ -13,17 +13,20 @@
 
 Material::Material()
 {
-  LoadShader("../src/shaders/unlit_tex.glsl");
-}
-
-Material::Material(const char* path)
-{
+  path = "../src/shaders/unlit_tex.glsl";
   LoadShader(path);
 }
 
-Material::Material(std::string path)
+Material::Material(const char* inPath)
 {
-  LoadShader(path.c_str());
+  path = std::string(inPath);
+  LoadShader(path);
+}
+
+Material::Material(std::string inPath)
+{
+  path = inPath;
+  LoadShader(path);
 }
 
 void Material::AddTexture(unsigned int id, std::string type)
@@ -35,7 +38,7 @@ void Material::AddTexture(unsigned int id, std::string type)
   textures.push_back(tex);
 }
 
-void Material::LoadShader(const char* path)
+void Material::LoadShader(std::string path)
 {
   std::ifstream file(path);
   if(!file.is_open()){
@@ -162,6 +165,16 @@ void Material::BindMeshTextures(std::vector<Texture> inTex)
     glBindTexture(GL_TEXTURE_2D, textures[i].id);
     SetInt(("material." + name).c_str(), texCount);
   }
+}
+
+std::string Material::Path()
+{
+  return path;
+}
+
+unsigned int Model::ShaderID()
+{
+  return shader;
 }
 
 // Add UseMaterial() to the start of all of these?

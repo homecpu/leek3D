@@ -27,6 +27,7 @@ class Model
   Model();
   Model(std::string path);
   Model(Material* mat);
+  Model(std::string path, Material* mat);
   ~Model();
   void Draw();
   void Draw(Material &material);

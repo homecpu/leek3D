@@ -15,8 +15,18 @@
 
 /*
   TODO:
+  Fix double free error in actor.
+  Implement material registry in scene to reduce memory and shader switching.
+  Generalize Scene class.
   AABB collision detection.
   Particle System.
+  Editor UI.
+
+  More advanced rendering features:
+  Blinn-Phong lighting
+  Gamma correction
+  Generalize and abstract FBOs for post processing effects, screenshots, etc.
+  PBR**
 */
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -71,6 +81,7 @@ int main()
 
   ColliderPlane collider{};
 
+  // Material* shadowMaterial = new Material("../src/shaders/lit_shadows.glsl");
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
   actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
   ground.AddModel("../res/models/ground/ground.obj");

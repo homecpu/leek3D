@@ -109,10 +109,30 @@ Camera* Scene::CamPtr()
 
 void Scene::AddActor(Actor actor)
 {
+  // if(actor.model){
+  //   if(actor.model->material){
+  //     actor.model->material->AddLight("dLight", &dLight);
+  //     actor.model->material->AddTexture(depthTex, "shadow");
+  //   }
+  // }
+  
   if(actor.model){
-    if(actor.model->material){
-      actor.model->material->AddLight("dLight", &dLight);
-      actor.model->material->AddTexture(depthTex, "shadow");
+    Material* actorMat = actor.model->material;
+    if(actorMat){
+      // Load new material if not already loaded.
+      if(materials.contains(actorMat->Path())){
+        actor.model->material = materials.at(actorMat->Path());
+      }
+      else{
+        Material* mat = new Material(actorMat->Path());
+        mat->AddTexture(depthTex, "shadow");
+        mat->AddLight("dLight", &dLight);
+        actor.model->material = mat;
+        materials[mat->Path()] = mat;
+      }
+
+      // actorMat->AddTexture(depthTex, "shadow");
+      // actorMat->AddLight("dLight", &dLight);
     }
   }
 
@@ -203,12 +223,13 @@ void Scene::DrawScene()
 
     
     model = actor.transform.model;
-    norm = glm::transpose(glm::inverse(model));
-    actor.model->material->UseMaterial();
-    actor.model->material->SetVec3("camPos", camera.Position());
-    actor.model->material->SetTransform(model, view, projection, norm);
-    actor.model->material->SetMat4("lightSpace", lightSpace);
-    actor.Draw();
+    norm = glm::transpose(glm::inverse(model));   
+
+    Material mat = *materials[actor.model->material->Path()];
+    mat.SetVec3("camPos", camera.Position());
+    mat.SetTransform(model, view, projection, norm);
+    mat.SetMat4("lightSpace", lightSpace);
+    actor.Draw(mat);
   }
 
   for(Actor child : children){

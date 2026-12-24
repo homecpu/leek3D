@@ -20,6 +20,7 @@ class Scene
   const unsigned int SHADOW_H = 4096;
   unsigned int viewportWidth = 1600;
   unsigned int viewportHeight = 900;
+  unsigned int shader{};
   
   std::unordered_map<std::string, Material*> materials{};
   std::vector<Light> lights{};
@@ -47,8 +48,8 @@ class Scene
   public:
   Scene();
   Camera* CamPtr();
-  void AddActor(Actor actor);
   void AddLight(Light light);
+  void AddActor(Actor actor);
   void AddDirLight(DirectionalLight dirLight);
   void SetViewport(unsigned int width, unsigned int height);
   void ProcessPhysics();
