@@ -29,7 +29,7 @@ Material::Material(std::string inPath)
   LoadShader(path);
 }
 
-void Material::AddTexture(unsigned int id, std::string type)
+void Material::AddTexture(std::string type, unsigned int id)
 {
   Texture tex;
   tex.id = id;
@@ -139,7 +139,7 @@ void Material::BindMeshTextures(std::vector<Texture> inTex)
 {
   unsigned int nDiff = 1;
   unsigned int nSpec = 1;
-  UseMaterial();
+  // UseMaterial();
 
   // Bind textures and set tex uniforms.
   int texCount = inTex.size();
@@ -170,11 +170,6 @@ void Material::BindMeshTextures(std::vector<Texture> inTex)
 std::string Material::Path()
 {
   return path;
-}
-
-unsigned int Model::ShaderID()
-{
-  return shader;
 }
 
 // Add UseMaterial() to the start of all of these?
@@ -210,7 +205,7 @@ void Material::SetMat4(const char* name, glm::mat4 value)
 
 void Material::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P, glm::mat3 N)
 {
-  UseMaterial();
+  // UseMaterial();
   SetMat4("model", M);
   SetMat4("view", V);
   SetMat4("projection", P);
@@ -224,7 +219,7 @@ void Material::AddLight(std::string name, Light* light)
     return;
   }
 
-  UseMaterial();
+  // UseMaterial();
   SetVec3((name + ".ambient").c_str(), light->Ambient());
   SetVec3((name + ".diffuse").c_str(), light->Diffuse());
   SetVec3((name + ".specular").c_str(), light->Specular());

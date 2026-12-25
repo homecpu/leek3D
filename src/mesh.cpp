@@ -73,22 +73,22 @@ void Mesh::Initialize()
   glBindVertexArray(0);
 }
 
-void Mesh::AddShadowMap(unsigned int id)
-{
-  Texture tex{};
-  tex.id = id;
-  tex.type = "shadow";
-  tex.path = "";
+// void Mesh::AddShadowMap(unsigned int id)
+// {
+//   Texture tex{};
+//   tex.id = id;
+//   tex.type = "shadow";
+//   tex.path = "";
 
-  textures.push_back(tex);
-}
+//   textures.push_back(tex);
+// }
 
 void Mesh::DrawMesh(Material &material)
 {
   material.BindMeshTextures(textures);
 
   // Draw mesh.
-  material.UseMaterial();
+  // material.UseMaterial();
   glBindVertexArray(vao);
   glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
   glBindVertexArray(0);

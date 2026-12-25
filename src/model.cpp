@@ -11,46 +11,70 @@
 
 Model::Model()
 {
+  matPath = "../res/models/cube/Cube.obj";
   LoadModel("../res/models/cube/Cube.obj");
 }
 
 Model::Model(std::string path)
 {
+  matPath = "../res/models/cube/Cube.obj";
   LoadModel(path);
 }
 
-Model::Model(Material* mat)
-: material(mat)
+Model::Model(std::string modelPath, std::string inMatPath)
 {
-  LoadModel("../res/models/cube/Cube.obj");
+  matPath = inMatPath;
+  LoadModel(modelPath);
 }
 
 Model::~Model()
 {
-  delete material;
+  // delete material;
 }
 
-Material* Model::GetMaterial()
+// Model::Model(Material* mat)
+// : material(mat)
+// {
+//   LoadModel("../res/models/cube/Cube.obj");
+// }
+
+
+// Material* Model::GetMaterial()
+// {
+//   return material;
+// }
+
+std::string Model::GetMaterial()
 {
-  return material;
+  return matPath;
 }
 
-void Model::AddShadowMap(unsigned int tex)
+void Model::SetMaterial(std::string inPath)
 {
-  for(int i = 0; i < meshes.size(); i++)
-    meshes[i].AddShadowMap(tex);
+  matPath = inPath;
 }
 
-void Model::Draw()
+std::vector<Texture> Model::Textures()
 {
-  if(!material){
-    std::cerr << "No material assigned to model." << '\n';
-    return;
-  }
-
-  for(int i = 0; i < meshes.size(); i++)
-    meshes[i].DrawMesh(*material);
+  return loadedTextures;
 }
+
+// void Model::AddShadowMap(unsigned int tex)
+// {
+//   for(int i = 0; i < meshes.size(); i++)
+//     meshes[i].AddShadowMap(tex);
+// }
+
+// void Model::Draw()
+// {
+//   if(!material){
+//     std::cerr << "No material assigned to model." << '\n';
+//     return;
+//   }
+
+//   for(int i = 0; i < meshes.size(); i++)
+//     meshes[i].DrawMesh(*material);
+// }
 
 void Model::Draw(Material &material)
 {

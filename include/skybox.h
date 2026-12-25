@@ -29,6 +29,7 @@ class Skybox
   Skybox();
   Skybox(const char* path);
   Skybox(std::string path);
+  Material* GetMaterial();
   void SetTransform(glm::mat4 V, glm::mat4 P);
   void Draw();
 };

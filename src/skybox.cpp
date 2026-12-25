@@ -46,6 +46,11 @@ Skybox::Skybox(std::string path)
   Initialize(path);
 }
 
+Material* Skybox::GetMaterial()
+{
+  return &material;
+}
+
 void Skybox::Initialize(std::string path)
 {
   // Material.

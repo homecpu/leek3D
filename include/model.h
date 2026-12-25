@@ -14,6 +14,7 @@ class Model
   std::string directory{};
   std::vector<Mesh> meshes{};
   std::vector<Texture> loadedTextures{};
+  std::string matPath{};
 
   void LoadModel(std::string path);
   void ProcessNode(aiNode* node, const aiScene* scene);
@@ -22,17 +23,21 @@ class Model
   unsigned int LoadTexFile(const char* path);
 
   public:
-  Material* material{};
+  // Material* material{};
     
   Model();
   Model(std::string path);
-  Model(Material* mat);
-  Model(std::string path, Material* mat);
+  Model(std::string modelPath, std::string inMatPath);
   ~Model();
-  void Draw();
+  std::string GetMaterial();
+  void SetMaterial(std::string path);
+  // Model(Material* mat);
+  // Model(std::string path, Material* mat);
+  // void Draw();
   void Draw(Material &material);
-  void AddShadowMap(unsigned int tex);
-  Material* GetMaterial();
+  // void AddShadowMap(unsigned int tex);
+  // Material* GetMaterial();
+  std::vector<Texture> Textures();
 };
 
 #endif

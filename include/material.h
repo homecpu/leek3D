@@ -34,7 +34,7 @@ class Material
   Material();
   Material(const char* inPath);
   Material(std::string inPath);
-  void AddTexture(unsigned int id, std::string type);
+  void AddTexture(std::string type, unsigned int id);
   void LoadShader(std::string path);
   void UseMaterial();
   void SetFilter(TexFilter inFilter);

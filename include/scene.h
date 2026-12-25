@@ -20,7 +20,7 @@ class Scene
   const unsigned int SHADOW_H = 4096;
   unsigned int viewportWidth = 1600;
   unsigned int viewportHeight = 900;
-  unsigned int shader{};
+  Material* mainMat{};
   
   std::unordered_map<std::string, Material*> materials{};
   std::vector<Light> lights{};

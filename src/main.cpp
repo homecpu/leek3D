@@ -81,11 +81,12 @@ int main()
 
   ColliderPlane collider{};
 
-  // Material* shadowMaterial = new Material("../src/shaders/lit_shadows.glsl");
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
-  actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
+  // actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
+  actor.model->SetMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddModel("../res/models/ground/ground.obj");
-  ground.model->material = new Material("../src/shaders/lit_shadows.glsl");
+  // ground.model->material = new Material("../src/shaders/lit_shadows.glsl");
+  ground.model->SetMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddChild(&actor);
   scene.AddActor(actor);
   ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
