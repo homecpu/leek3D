@@ -172,7 +172,7 @@ std::string Material::Path()
   return path;
 }
 
-// Add UseMaterial() to the start of all of these?
+// Caller must ensure proper material is active before configuring uniforms.
 void Material::SetInt(const char* name, int value)
 {
   glUniform1i(glGetUniformLocation(shader, name), value);
@@ -205,7 +205,6 @@ void Material::SetMat4(const char* name, glm::mat4 value)
 
 void Material::SetTransform(glm::mat4 M, glm::mat4 V, glm::mat4 P, glm::mat3 N)
 {
-  // UseMaterial();
   SetMat4("model", M);
   SetMat4("view", V);
   SetMat4("projection", P);
@@ -219,7 +218,6 @@ void Material::AddLight(std::string name, Light* light)
     return;
   }
 
-  // UseMaterial();
   SetVec3((name + ".ambient").c_str(), light->Ambient());
   SetVec3((name + ".diffuse").c_str(), light->Diffuse());
   SetVec3((name + ".specular").c_str(), light->Specular());

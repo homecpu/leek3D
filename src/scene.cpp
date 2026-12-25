@@ -131,13 +131,6 @@ void Scene::AddLight(Light light)
 
 void Scene::AddDirLight(DirectionalLight dirLight)
 {
-  // dLight = dirLight;
-  // for(int i = 0; i < actors.size(); i++){
-  //   if(actors[i].model)
-  //   if(actors[i].model->material)
-  //     actors[i].model->material->AddLight("dLight", &dLight);
-  // }
-  
   dLight = dirLight;
   for(int i = 0; i < actors.size(); i++){
     if(!actors[i].model) continue;

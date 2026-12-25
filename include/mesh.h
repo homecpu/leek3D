@@ -32,7 +32,6 @@ class Mesh
   Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
   
   void Initialize();
-  // void AddShadowMap(unsigned int id);
   void DrawMesh(Material &material);
 };
 

@@ -53,12 +53,6 @@ Actor::~Actor()
   // delete model;
 }
 
-// void Actor::Draw()
-// {
-//   if(model)
-//     model->Draw();
-// }
-
 void Actor::Draw(Material mat)
 {
   if(model)

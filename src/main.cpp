@@ -16,7 +16,6 @@
 /*
   TODO:
   Fix double free error in actor.
-  Implement material registry in scene to reduce memory and shader switching.
   Generalize Scene class.
   AABB collision detection.
   Particle System.
@@ -27,6 +26,7 @@
   Gamma correction
   Generalize and abstract FBOs for post processing effects, screenshots, etc.
   PBR**
+  Better shadows
 */
 
 void Keyboard(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -82,10 +82,8 @@ int main()
   ColliderPlane collider{};
 
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
-  // actor.model->material = new Material("../src/shaders/lit_shadows.glsl");
-  actor.model->SetMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddModel("../res/models/ground/ground.obj");
-  // ground.model->material = new Material("../src/shaders/lit_shadows.glsl");
+  actor.model->SetMaterial("../src/shaders/lit_shadows.glsl");
   ground.model->SetMaterial("../src/shaders/lit_shadows.glsl");
   ground.AddChild(&actor);
   scene.AddActor(actor);
