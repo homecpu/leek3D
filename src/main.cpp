@@ -2,15 +2,12 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
-// #include <glm/gtc/matrix_transform.hpp>
 
 #include "window.h"
-#include "model.h"
 #include "camera.h"
 #include "actor.h"
+#include "model.h"
 #include "scene.h"
-
-#include "collider_plane.h"
 
 /*
   TODO:
@@ -78,8 +75,6 @@ int main()
   global::scene = &scene;
   global::camera = scene.CamPtr();
 
-  ColliderPlane collider{};
-
   actor.AddModel("../res/models/gauntlet/gauntlet.obj");
   ground.AddModel("../res/models/ground/ground.obj");
   actor.model->SetMaterial("../src/shaders/lit_shadows.glsl");
@@ -87,7 +82,6 @@ int main()
   ground.AddChild(&actor);
   scene.AddActor(actor);
   ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
-  // ground.collider = &collider;
   ground.AddCollider(ColliderType::PLANE);
   scene.AddActor(ground);
 
