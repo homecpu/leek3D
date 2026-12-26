@@ -2,7 +2,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
+// #include <glm/gtc/matrix_transform.hpp>
 
 #include "window.h"
 #include "model.h"
@@ -11,12 +11,12 @@
 #include "scene.h"
 
 #include "collider_plane.h"
-#include <vector>
 
 /*
   TODO:
   Fix double free error in actor.
   Generalize Scene class.
+  Add UBOs.
   AABB collision detection.
   Particle System.
   Editor UI.
@@ -88,7 +88,8 @@ int main()
   ground.AddChild(&actor);
   scene.AddActor(actor);
   ground.SetPosition(glm::vec3(0.0f, -1.0f, 0.0f));
-  ground.collider = &collider;
+  // ground.collider = &collider;
+  ground.AddCollider(ColliderType::PLANE);
   scene.AddActor(ground);
 
   glClearColor(0.35f, 0.35f, 0.35f, 1.0f);

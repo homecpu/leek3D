@@ -3,11 +3,20 @@
 
 #include <vector>
 #include <glm/glm.hpp>
+#include <memory>
+#include "collider.h"
 
 /*
   TODO:
   Fix collision detection.
 */
+
+enum ColliderType
+{
+  PLANE,
+  SPHERE,
+  BOX
+};
 
 struct Transform
 {
@@ -36,12 +45,11 @@ class Actor
   public:
   const char* name{};
   Transform transform{};
-  Model* model{};
-  Collider* collider{};
+  std::shared_ptr<Model> model{};
+  std::shared_ptr<Collider> collider{};
 
   Actor();
   ~Actor();
-  void AddModel(const char* path);
   void Draw();
   void Draw(Material mat);
   void SetPosition(glm::vec3 pos);
@@ -50,6 +58,8 @@ class Actor
   glm::vec3 GetPosition();
   glm::vec3 GetRotation();
   glm::vec3 GetScale();
+  void AddModel(const char* path);
+  void AddCollider(ColliderType type);
 
   // SCENE GRAPH.
   Actor* parent{};

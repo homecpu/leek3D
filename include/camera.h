@@ -37,6 +37,7 @@ class Camera : public Actor
   void SetAspect(float inAspect);
 
   ColliderSphere* GetCollider();
+  // std::shared_ptr<ColliderSphere> GetCollider();
   void SetCollider(ColliderSphere* cs);
   void UpdatePhysics();
 };

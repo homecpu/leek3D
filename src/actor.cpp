@@ -4,6 +4,8 @@
 #include "actor.h"
 #include "model.h"
 #include "collider.h"
+#include "collider_plane.h"
+#include "collider_sphere.h"
 
 
 glm::vec3 Transform::Up()
@@ -48,9 +50,7 @@ Actor::Actor()
 
 Actor::~Actor()
 {
-  // Current scene function AddActor creating a double free error.
-  // Will replace soon to prevent memory leaks.
-  // delete model;
+
 }
 
 void Actor::Draw(Material mat)
@@ -61,7 +61,30 @@ void Actor::Draw(Material mat)
 
 void Actor::AddModel(const char* path)
 {
-  model = new Model(path);
+  // model = new Model(path);
+  model = std::make_shared<Model>(Model(path));
+}
+
+void Actor::AddCollider(ColliderType type)
+{
+  switch(type)
+  {
+    case ColliderType::PLANE:
+      collider = std::make_shared<ColliderPlane>(ColliderPlane());
+    break;
+
+    case ColliderType::SPHERE:
+      collider = std::make_shared<ColliderSphere>(ColliderSphere());
+    break;
+
+    case ColliderType::BOX:
+      std::cout << "Added box collider" << '\n';
+    break;
+
+    default:
+      std::cout << "Collider type not recognized." << '\n';
+    break;
+  }
 }
 
 void Actor::AddChild(Actor* child)

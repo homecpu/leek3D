@@ -66,10 +66,10 @@ void Scene::ProcessPhysics()
       continue;
     
     actors[i].UpdateCollider();
-    if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(actors[i].collider)){
+    if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(actors[i].collider.get())){
       physics.TestSphereSphere(*camera.GetCollider(), *cs);
     }
-    else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(actors[i].collider)){
+    else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(actors[i].collider.get())){
       physics.TestSpherePlane(*camera.GetCollider(), *cp);
     }
     else{
