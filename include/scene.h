@@ -35,16 +35,6 @@ class Scene
 
   void Initialize();
 
-  //////////////////////////////////////
-  // This data is a hack for demonstrating
-  // the scene graph, and will be
-  // excluded after refactor.
-  //////////////////////////////////////
-
-  Actor parent;
-  std::vector<Actor> children;
-  float radius = 7.0f;
-  
   public:
   Scene();
   Camera* CamPtr();

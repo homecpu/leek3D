@@ -36,27 +36,6 @@ void Scene::Initialize()
   dLight.Rotate(glm::vec3(-45.0f, 0.0f, 0.0f));
   glm::vec3 col = glm::vec3(0.80f, 0.65f, 0.43f);
   dLight.SetColor(col, glm::vec3(1.0f), col);
-
-  parent.SetPosition(glm::vec3(0.0f, 10.0f, 0.0f));
-
-  // for(int i = 0; i < 6; i++){
-  //   Actor child;
-  //   ColliderSphere* collider = new ColliderSphere(glm::vec3(0.0f), 0.3f);
-  //   child.collider = collider;
-  //   child.UpdateCollider();
-  //   child.AddModel("../res/models/sphere/uvsphere.obj");
-  //   child.model->material = new Material("../src/shaders/lit_tex.glsl");
-
-  //   // Set position.
-  //   float x = radius * glm::cos(i * 45.0f);
-  //   float z = radius * glm::sin(i * 45.0f);
-  //   glm::vec3 pos = glm::vec3(x, 0.0f, z);
-  //   child.SetPosition(pos);
-  //   children.push_back(child);
-  // }
-
-  // for(int i = 0; i < children.size(); i++)
-  //   parent.AddChild(&children[i]);
 }
 
 void Scene::ProcessPhysics()
@@ -77,29 +56,7 @@ void Scene::ProcessPhysics()
     }
   }
 
-  // for(int i = 0; i < children.size(); i++){
-  //   if(!children[i].collider)
-  //     continue;
-  
-  //   children[i].UpdateCollider();
-  //   if(ColliderSphere* cs = dynamic_cast<ColliderSphere*>(children[i].collider)){
-  //     physics.TestSphereSphere(*camera.GetCollider(), *cs);
-  //     // std::cout << cs->center.x << ":"  << cs->center.y << ":" << cs->center.z << '\n';
-  //   }
-  //   else if(ColliderPlane* cp = dynamic_cast<ColliderPlane*>(children[i].collider)){
-  //     physics.TestSpherePlane(*camera.GetCollider(), *cp);
-  //   }
-  //   else{
-  //     std::cerr << "Collider cast failed for " << i << "th actor" << '\n';
-  //   }
-  // }
-
-
   camera.UpdatePhysics();
-
-  // Spin parent.
-  // glm::vec3 rot = glm::vec3(0.0f, time * 10, 0.0f);
-  // parent.Rotate(rot);
 }
 
 Camera* Scene::CamPtr()
@@ -174,16 +131,6 @@ void Scene::DrawScene()
     actor.Draw(shadowMat);
   }
 
-  parent.UpdateSceneGraph();
-
-  for(Actor child : children){
-    child.UpdateSceneGraph();
-    model = child.transform.model;
-    norm = glm::transpose(glm::inverse(model));
-    shadowMat.SetTransform(model, view, projection, norm);
-    child.Draw(shadowMat);
-  }
-
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
   // Render scene.
@@ -219,14 +166,4 @@ void Scene::DrawScene()
     mainMat->SetMat4("lightSpace", lightSpace);
     actor.Draw(*mainMat);
   }
-
-  // for(Actor child : children){
-  //   child.UpdateSceneGraph();
-  //   model = child.transform.model;
-  //   norm = glm::transpose(glm::inverse(model));
-  //   child.model->material->SetVec3("camPos", camera.Position());
-  //   child.model->material->SetTransform(model, view, projection, norm);
-  //   child.model->material->SetMat4("lightSpace", lightSpace);
-  //   child.Draw();
-  // }
 }

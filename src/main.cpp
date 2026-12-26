@@ -14,7 +14,6 @@
 
 /*
   TODO:
-  Fix double free error in actor.
   Generalize Scene class.
   Add UBOs.
   AABB collision detection.
