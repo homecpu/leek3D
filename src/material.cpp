@@ -172,6 +172,11 @@ std::string Material::Path()
   return path;
 }
 
+unsigned int Material::ShaderID()
+{
+  return shader;
+}
+
 // Caller must ensure proper material is active before configuring uniforms.
 void Material::SetInt(const char* name, int value)
 {

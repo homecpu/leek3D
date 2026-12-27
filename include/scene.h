@@ -20,18 +20,25 @@ class Scene
   const unsigned int SHADOW_H = 4096;
   unsigned int viewportWidth = 1600;
   unsigned int viewportHeight = 900;
-  Material* mainMat{};
+  unsigned int depthFBO{};
+  unsigned int depthTex{};
+  Material shadowMat;
+
+  // unsigned int camUBO{};
+  // unsigned int actorUBO{};
+  unsigned int sceneUBO{};
   
   std::unordered_map<std::string, Material*> materials{};
   std::vector<Light> lights{};
   std::vector<Actor> actors{};
+  DirectionalLight dLight;
   PhysicsEngine physics;
   Camera camera;
   Skybox skybox;
-  DirectionalLight dLight;
-  Material shadowMat;
-  unsigned int depthFBO{};
-  unsigned int depthTex{};
+  Material* mainMat{};
+  // Material shadowMat;
+  // unsigned int depthFBO{};
+  // unsigned int depthTex{};
 
   void Initialize();
 
@@ -43,6 +50,7 @@ class Scene
   void AddDirLight(DirectionalLight dirLight);
   void SetViewport(unsigned int width, unsigned int height);
   void ProcessPhysics();
+  void UpdateUBO();
   void DrawScene();
 
   float time{};

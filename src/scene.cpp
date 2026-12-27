@@ -36,6 +36,25 @@ void Scene::Initialize()
   dLight.Rotate(glm::vec3(-45.0f, 0.0f, 0.0f));
   glm::vec3 col = glm::vec3(0.80f, 0.65f, 0.43f);
   dLight.SetColor(col, glm::vec3(1.0f), col);
+
+  // Initialize UBOs.
+  
+  // glGenBuffers(1, &camUBO);
+  // glBindBuffer(GL_UNIFORM_BUFFER, camUBO);
+  // glBufferData(GL_UNIFORM_BUFFER, 144, NULL, GL_STATIC_DRAW);  // May need to allocate more memory.
+  // glBindBuffer(GL_UNIFORM_BUFFER, 0);
+
+  // glGenBuffers(1, &actorUBO);
+  // glBindBuffer(GL_UNIFORM_BUFFER, actorUBO);
+  // glBufferData(GL_UNIFORM_BUFFER, 128, NULL, GL_STATIC_DRAW);
+  // glBindBuffer(GL_UNIFORM_BUFFER, 0);
+  
+  glGenBuffers(1, &sceneUBO);
+  glBindBuffer(GL_UNIFORM_BUFFER, sceneUBO);
+  glBufferData(GL_UNIFORM_BUFFER, 272, NULL, GL_STATIC_DRAW);
+  glBindBufferRange(GL_UNIFORM_BUFFER, 0, sceneUBO, 0, 144);
+  glBindBufferRange(GL_UNIFORM_BUFFER, 1, sceneUBO, 144, 128);
+  glBindBuffer(GL_UNIFORM_BUFFER, 0);
 }
 
 void Scene::ProcessPhysics()
@@ -57,6 +76,11 @@ void Scene::ProcessPhysics()
   }
 
   camera.UpdatePhysics();
+}
+
+void Scene::UpdateUBO()
+{
+  
 }
 
 Camera* Scene::CamPtr()
